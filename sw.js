@@ -1,11 +1,8 @@
-// sw.js v89 - Parlem
-// Canvis v89: icones a l'arrel (./icon-192.png, ./icon-512.png,
-// ./icon-maskable-512.png; abans apuntava a ./icons/... que no existeix
-// i feia fallar cache.addAll sencer), CACHE_NAME pujat a v1.3.1 per
-// netejar la cache vella i recollir tots els fitxers actualitzats
-// (categories, biblioteca, temes, minijoc_frases, main v53 i botiga),
-// i instal·lació resilient: un fitxer que falli ja no tomba tota la cache.
-const CACHE_NAME = 'parlem-v1.9';
+// sw.js - Parlem 1.10
+// Versió única de l'app: 1.10 (index carrega main.js?v=1.10, main.js declara
+// PARLEM_VERSION='1.10' i la cache és parlem-v1.10). En cada entrega puja els
+// tres llocs alhora. Instal·lació resilient: un fitxer que falli no tomba la cache.
+const CACHE_NAME = 'parlem-v1.10';
 const URLS_TO_CACHE = [
   './',
   './index.html',

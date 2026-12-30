@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parlem - Aprèn català jugant</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png">
@@ -86,7 +86,7 @@ header h1{font-size:20px;line-height:1.1}
 .benv-barra div{height:100%;width:40%;background:#22c55e;border-radius:99px;animation:benvCarrega 1s infinite}
 @keyframes benvCarrega{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
 .benv-entrar{margin-top:8px;color:#22c55e;font-size:13px;font-weight:800}
-/* v36 - MINI-JOC 5 FASES + ESPAI HORITZONTAL */
+/* MINI-JOC 5 FASES + ESPAI HORITZONTAL */
 #gremi-minijoc{max-width:900px;margin:0 auto}
 .minijoc-card{background:#201212;border:1px solid #5b2a2a;border-radius:20px;padding:20px}
 #minijoc-frase{font-size:26px;line-height:1.35}
@@ -105,21 +105,25 @@ header h1{font-size:20px;line-height:1.1}
 #minijoc-emojis{max-width:900px;margin:14px auto 0}
 #gremi-minijoc.minijoc-llarg #minijoc-emojis{grid-template-columns:repeat(4,minmax(0,1fr))}
 #gremi-minijoc.minijoc-molt-llarg #minijoc-emojis{grid-template-columns:repeat(4,minmax(0,1fr))} #minijoc-emojis .emoji-item{min-width:0} #minijoc-emojis .emoji-name{overflow-wrap:anywhere}
-/* v36 - LECTURA / GRAMATICA / VOCAB */
+/* LECTURA / GRAMATICA / VOCAB */
 .lectura-card{max-width:900px;margin:0 auto}
 .lectura-text{font-size:17px;line-height:1.7}
 .grammar-quiz-btn{cursor:pointer}
 .grammar-quiz-btn:hover{border-color:#22c55e}
-/* v36 - RESPONSIVE AMPLE */
+/* RESPONSIVE AMPLE */
 @media(min-width:600px){.botiga-grid-luxe{grid-template-columns:repeat(2,1fr)}.emoji-grid{grid-template-columns:repeat(6,1fr)}.nivells-grid{grid-template-columns:repeat(10,1fr)}.tips-card{padding:32px 28px}#tip-text{font-size:28px}.tip-exemple{font-size:18px;padding:18px 16px}.vocab-grid{grid-template-columns:repeat(3,1fr)}.minijoc-card{padding:24px}#minijoc-frase{font-size:28px}}
 @media(min-width:900px){.botiga-grid-luxe{grid-template-columns:repeat(3,1fr)}.emoji-grid{grid-template-columns:repeat(8,1fr)}.tab-content{padding:20px 24px}.producte-card{max-width:900px;margin:0 auto 12px}.minijoc-card{padding:28px}}
 @media(min-width:1100px){.emoji-grid{grid-template-columns:repeat(10,1fr)}.nivells-grid{grid-template-columns:repeat(10,1fr)}}
 @media(max-width:480px){#minijoc-frase{font-size:22px}#minijoc-triats{font-size:26px}.minijoc-botons .btn{font-size:13px;padding:10px 8px}.bottom-nav{padding:6px 0}.nav-item{font-size:10px}}
+/* ACCESSIBILITAT: focus visible i text per a lector de pantalla */
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div id="benvinguda" onclick="tancarBenvinguda()">
-<div class="benv-emoji">🦁</div>
+<div id="benvinguda" role="button" tabindex="0" aria-label="Benvingut a Parlem. Prem per entrar" onclick="tancarBenvinguda()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tancarBenvinguda()}">
+<div class="benv-emoji" aria-hidden="true">🦁</div>
 <h1 class="benv-titol">Benvingut a<br>Parlem</h1>
 <p class="benv-sub">Aprèn català jugant amb emojis.<br>A1 · A2 · B1 · 100 nivells</p>
 <div class="benv-barra"><div></div></div>
@@ -127,19 +131,19 @@ header h1{font-size:20px;line-height:1.1}
 </div>
 <header>
 <h1>Parlem</h1>
-<div class="header-stats"><span>🪙 <span id="monedes">0</span></span><span id="header-personatge">👨</span><div id="barra-progres"><div></div></div><span id="nivell">1</span><span>⚡ <span id="energia">100</span></span></div>
+<div class="header-stats" aria-label="Monedes, avatar, progrés, nivell i energia"><span aria-label="Monedes">🪙 <span id="monedes">0</span></span><span id="header-personatge" role="img" aria-label="El teu avatar">👨</span><div id="barra-progres" role="progressbar" aria-label="Progrés del nivell" aria-valuemin="0" aria-valuemax="100"><div></div></div><span id="nivell">1</span><span aria-label="Energia">⚡ <span id="energia">100</span></span></div>
 </header>
-<div id="intro">
-<div id="intro-emoji">🦁</div>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titol">
+<div id="intro-emoji" aria-hidden="true">🦁</div>
 <h2 id="intro-titol" style="margin:12px 0;">Benvingut</h2>
 <p id="intro-text" style="color:#aaa;max-width:320px;">Aprèn català</p>
 <div id="intro-dots" style="margin:16px 0;">● ● ● ● ●</div>
 <button id="intro-btn" class="btn btn-primari" style="width:100%;max-width:320px;">Següent</button>
 <button onclick="saltarIntro()" style="background:none;border:none;color:#aaa;margin-top:12px;cursor:pointer;">Saltar</button>
 </div>
-<div id="tab-mapa" class="tab-content active"><div id="mapa-contenidor"></div></div>
-<div id="tab-missio" class="tab-content"><div id="missio-contenidor"></div></div>
-<div id="tab-gremi" class="tab-content">
+<div id="tab-mapa" role="region" aria-label="Mapa de nivells" class="tab-content active"><div id="mapa-contenidor"></div></div>
+<div id="tab-missio" role="region" aria-label="Missions" class="tab-content"><div id="missio-contenidor"></div></div>
+<div id="tab-gremi" role="region" aria-label="Gremi: biblioteca, avatar i mini-joc" class="tab-content">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
 <button class="sub-tab-btn" onclick="mostrarSubTab('biblioteca')">📚 Biblioteca</button>
 <button class="sub-tab-btn" onclick="mostrarSubTab('personatges')">👤 Avatar</button>
@@ -152,9 +156,9 @@ header h1{font-size:20px;line-height:1.1}
 <p id="minijoc-nivell" style="color:#aaa;font-size:13px;"></p>
 <h2 id="minijoc-frase" style="margin:16px 0;line-height:1.4;">Carregant...</h2>
 <div id="minijoc-emojis" class="emoji-grid" style="margin-top:14px;"></div>
-<div id="minijoc-triats" style="font-size:28px;margin:14px 0;min-height:40px;">○ ○ ○</div>
+<div id="minijoc-triats" role="status" aria-live="polite" aria-label="Emojis triats" style="font-size:28px;margin:14px 0;min-height:40px;">○ ○ ○</div>
 <p id="minijoc-instruccio" style="color:#aaa;font-size:13px;">👀 Mira, tapa, construeix, escolta i ordena</p>
-<div id="minijoc-feedback"></div>
+<div id="minijoc-feedback" role="status" aria-live="polite"></div>
 <div class="minijoc-fases">
 <button class="minijoc-fase" onclick="minijocFase=0;minijocMostrarFaseActual()">1 👀 Veure</button>
 <button class="minijoc-fase" onclick="minijocFase=1;minijocMostrarFaseActual()">2 🕵️ Tapar</button>
@@ -172,7 +176,7 @@ header h1{font-size:20px;line-height:1.1}
 </div>
 </div>
 </div>
-<div id="tab-lectura" class="tab-content">
+<div id="tab-lectura" role="region" aria-label="Lectura, vocabulari i gramàtica" class="tab-content">
 <div style="background:#2a1a00;border:1px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.6;text-align:center;">🔒 <b>Lliçó enlazada</b> · 1ª Lectura <b>GRATIS</b> · A partir de la 2a <b>30 ⚡</b> · Has de completar <b>3/3</b> per desbloquejar la següent: 📚 Lectura + 🃏 Vocab + 📝 Gramàtica<br>Cada dia comences amb <b>100 ⚡</b></div>
 <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
 <button class="sub-tab-btn" onclick="mostrarSubTab('lectura')">📚 Lectura</button>
@@ -184,7 +188,7 @@ header h1{font-size:20px;line-height:1.1}
 <div id="lectura-gramatica-inner" class="sub-tab-content" style="display:none;"></div>
 <div style="text-align:center;margin-top:16px;"><button class="btn btn-primari" onclick="intentarNovaLectura()">🔄 Nova lectura</button></div>
 </div>
-<div id="tab-tips" class="tab-content">
+<div id="tab-tips" role="region" aria-label="Consells" class="tab-content">
 <div class="tips-wrap"><div class="tips-card">
 <div><span id="tip-nivell" class="tip-badge a1">A1</span></div>
 <h2>💡 Truc del dia</h2>
@@ -194,27 +198,27 @@ header h1{font-size:20px;line-height:1.1}
 <button class="btn btn-primari" onclick="mostrarTipRandom()" style="width:100%;">Següent tip ➡</button>
 </div></div>
 </div>
-<div id="tab-producte" class="tab-content">
+<div id="tab-producte" role="region" aria-label="Producte" class="tab-content">
 <div class="producte-card"><h3>🦁 Parlem - El Producte</h3><p>App educativa de català: ruta A1 → B1 amb mini-joc de 5 fases, lectura, biblioteca d'emojis, missions, tips i botiga. Sense registre, sense anuncis, sense backend. Tot es guarda al dispositiu. Codi + JSON, escalable.</p><p><b>Ordre d’estudi:</b> Lectura → Vocabulari → Gramàtica → Preposicions → Producció. Preposicions i Producció són pràctica general.</p></div>
 <div class="producte-card"><h3>📊 Contingut real</h3><p><b>100 nivells · 100 temes · 25 frases per nivell · 50 lectures · 21 mons · 8 per nivell · 5 mini-jocs · 221 Tips · 65 packs · 726 emojis · 705 conceptes únics · Sense anuncis · Sense registre</b></p><p>726 emojis a la biblioteca, en 36 categories: empresa, diners, tecnologia i agents IA, ciència, cultura i societat.</p></div>
 <div class="producte-card"><h3>🎯 Els 5 Mini-jocs</h3><p>1. 👀 <b>Veure</b> - Mira la frase i aprèn · 2. 🕵️ <b>Tapar</b> - Tria l'emoji que falta · 3. 🧩 <b>Construir</b> - Monta la frase amb emojis · 4. 🔊 <b>Escoltar</b> - Escolta i tria el que has sentit · 5. 🔤 <b>Ordenar</b> - Ordena les paraules per fer la frase</p></div>
 <div class="producte-card"><h3>🔒 Seguretat i escala</h3><p>Sense registre, sense anuncis, tot al dispositiu. Codi + JSON sense backend. Escalable a altres idiomes i a nous packs.</p></div>
 </div>
-<div id="tab-botiga" class="tab-content"><div id="botiga-contenidor"></div></div>
-<nav class="bottom-nav">
-<button class="nav-item" onclick="canviarTab('mapa',event)"><span>🗺️</span>Mapa</button>
-<button class="nav-item" onclick="canviarTab('missio',event)"><span>🎯</span>Missions</button>
-<button class="nav-item" onclick="canviarTab('gremi',event)"><span>👥</span>Gremi</button>
-<button class="nav-item" onclick="canviarTab('lectura',event)"><span>📚</span>Lectura</button>
-<button class="nav-item" onclick="canviarTab('tips',event)"><span>💡</span>Tips</button>
-<button class="nav-item" onclick="canviarTab('producte',event)"><span>🏠</span>Producte</button>
-<button class="nav-item" onclick="canviarTab('botiga',event)"><span>🛒</span>Botiga</button>
+<div id="tab-botiga" role="region" aria-label="Botiga" class="tab-content"><div id="botiga-contenidor"></div></div>
+<nav class="bottom-nav" aria-label="Navegació principal">
+<button class="nav-item" aria-label="Mapa" onclick="canviarTab('mapa',event)"><span>🗺️</span>Mapa</button>
+<button class="nav-item" aria-label="Missions" onclick="canviarTab('missio',event)"><span>🎯</span>Missions</button>
+<button class="nav-item" aria-label="Gremi" onclick="canviarTab('gremi',event)"><span>👥</span>Gremi</button>
+<button class="nav-item" aria-label="Lectura" onclick="canviarTab('lectura',event)"><span>📚</span>Lectura</button>
+<button class="nav-item" aria-label="Tips" onclick="canviarTab('tips',event)"><span>💡</span>Tips</button>
+<button class="nav-item" aria-label="Producte" onclick="canviarTab('producte',event)"><span>🏠</span>Producte</button>
+<button class="nav-item" aria-label="Botiga" onclick="canviarTab('botiga',event)"><span>🛒</span>Botiga</button>
 </nav>
 <script>
 function tancarBenvinguda(){var b=document.getElementById('benvinguda');if(!b||b.classList.contains('amagada'))return;b.classList.add('amagada');setTimeout(function(){b.style.display='none'},400);}
 window.addEventListener('load',function(){setTimeout(tancarBenvinguda,900);});
 setTimeout(tancarBenvinguda,3000);
 </script>
-<script src="./main.js?v=36"></script>
+<script src="./main.js?v=1.10"></script>
 </body>
 </html>

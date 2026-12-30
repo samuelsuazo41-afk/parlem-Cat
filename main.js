@@ -1,6 +1,23 @@
-// main.js v53.2 - FÓRMULA 25: MARCO + HUECOS + CONTRASTE + REPASO - TESTEO_LIBRE
+// main.js - Parlem 1.10 · Aprèn català amb emojis (PWA sense backend)
+// Versió única: PARLEM_VERSION='1.10' = index main.js?v=1.10 = cache parlem-v1.10.
+// Els sufixos V48/V49/V53 en noms interns són història del motor, no versions de l'app.
+// TESTEO_LIBRE=true a propòsit (prova interna de Samuel): no apagar fins que ell ho digui.
+// Veu: ca-ES del dispositiu, ritme 0,87, to 1,05. No canviar sense provar-ho d'oïda.
+//
+// MAPA DE SECCIONS (un sol fitxer a propòsit; no partir sense tests)
+//  1. Estat, energia, monedes i UI general (actualitzarUI, guardarEstat)
+//  2. Mapa de nivells i missions (renderMapa, renderMissio)
+//  3. Biblioteca, avatar i botiga (renderDiccionari, mostrarGremiPersonatges, renderBotiga)
+//  4. Motor de frases del mini-joc: marcs compatibles, mons que roten, solució
+//     visual d'emojis en ordre de frase i supervivència Direccions i hores
+//     (_planFraseNivell, _planMonsV53, _solucioVisualV53, _fraseSupervivenciaV53)
+//  5. Mini-joc de 5 fases Veure/Tapar/Construir/Escoltar/Ordenar
+//  6. Veu Escoltar (_veuCatalana, _prepararTextVeu, parlarFraseMinijoc)
+//  7. Lectura, vocabulari i gramàtica (generarLectura, generarGramatica;
+//     Contextual, Guia, Preposicions, Producció guiada; desbloqueig 3/3)
+//  8. Tips, intro, navegació i accessibilitat (millorarAccessibilitat)
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-const COST_LECTURA=30,COST_MINIJOC=5,TESTEO_LIBRE=true;
+const PARLEM_VERSION='1.10';const COST_LECTURA=30,COST_MINIJOC=5,TESTEO_LIBRE=true;
 const PERSONES_ORDRE_V48=["jo","tu","ell","ella","nosaltres","vosaltres","ells","voste"];let personaIndexV48=parseInt(localStorage.getItem('cat_persona_index')||'0');function triaPersonaV48(){const p=PERSONES_ORDRE_V48[personaIndexV48%PERSONES_ORDRE_V48.length];personaIndexV48++;localStorage.setItem('cat_persona_index',personaIndexV48);return p;}
 function modeRapidEmojisV48(n){if(n<=5)return 3;if(n<=10)return 4;if(n<=20)return 5;if(n<=40)return 6;return 7;}
 const PARAULES_SENSE_ARTICLE_V48=new Set(["bon dia","hola","adéu","gràcies","si us plau","perdona","perdó","sempre","mai","sovint","avui","què","qui","on","quan","com","per què"]);
@@ -57,7 +74,7 @@ function jugarMinijocPerTema(tema){TEMA_ACTUAL_MINIJOC=tema;_nivellMinijocForcat
 function jugarMinijocPerNivell(n){_nivellMinijocForcat=n;_nivellMostrat=n;TEMA_ACTUAL_MINIJOC=getTemaPerNivellMapa(n);minijocTemaActual=null;minijocFase=0;minijoc.fraseObjectiu=null;canviarTab('gremi',null);setTimeout(()=>mostrarSubTab('minijoc'),50);setTimeout(()=>novaFraseMinijoc(),150);}
 function quitarSkinTone(e){return e?e.replace(/[\u{1F3FB}-\u{1F3FF}]/gu,''):'';}
 function vibrar(){if(navigator.vibrate)navigator.vibrate(50);}
-function mostrarMissatge(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#22c55e;color:#000;padding:8px 14px;border-radius:8px;font-weight:700;z-index:10000;font-size:13px;max-width:90%;text-align:center;';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
+function mostrarMissatge(t){const d=document.createElement('div');d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.textContent=t;d.style.cssText='position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#22c55e;color:#000;padding:8px 14px;border-radius:8px;font-weight:700;z-index:10000;font-size:13px;max-width:90%;text-align:center;';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}
 function actualitzarUI(){const m=document.getElementById('monedes'),n=document.getElementById('nivell'),e=document.getElementById('energia'),b=document.getElementById('barra-progres'),h=document.getElementById('header-personatge');const nivHeader=(typeof _nivellActiuMinijoc==='function')?_nivellActiuMinijoc():estat.progres.nivellActualMapa;if(m)m.textContent=estat.monedes;if(n)n.textContent=nivHeader;if(e)e.textContent=TESTEO_LIBRE?'∞':estat.progres.energia;if(b)b.style.width=((estat.progres.frasesDesDeUltimNivell/encertsNecessarisPerNivell(estat.progres.nivellActualMapa))*100)+'%';const p=PERSONATGES_JUGADOR.find(p=>p.id===estat.personatgeTriat);if(h&&p){const _nom=(localStorage.getItem('cat_nom_jugador')||'').trim();h.textContent=p.emoji+(_nom?' '+_nom:'');}}
 function resetEnergiaDiaria(){if(TESTEO_LIBRE)return;const avui=new Date().toDateString();if(localStorage.getItem('cat_ultim_dia_energia')!==avui){estat.progres.energia=100;estat.ultimaRecargaEnergia=Date.now();localStorage.setItem('cat_ultim_dia_energia',avui);guardarEstat();}}
 function guardarEstat(){localStorage.setItem('cat_monedes',estat.monedes);localStorage.setItem('cat_compres',JSON.stringify(estat.compres));localStorage.setItem('cat_nivell',estat.progres.nivellActualMapa);localStorage.setItem('cat_encerts',estat.progres.encerts);localStorage.setItem('cat_frasesContador',estat.progres.frasesDesDeUltimNivell);localStorage.setItem('cat_energia',estat.progres.energia);localStorage.setItem('cat_ultimaEnergia',estat.ultimaRecargaEnergia);localStorage.setItem('cat_intro',JSON.stringify(estat.introVist));localStorage.setItem('cat_desbloquejats',JSON.stringify(estat.desbloquejats));localStorage.setItem('cat_personatge',estat.personatgeTriat);localStorage.setItem('cat_xp',estat.progres.xp);localStorage.setItem('cat_ratxa',estat.progres.ratxa||0);}
@@ -263,7 +280,7 @@ const _rellenoV53=(i,triats)=>{const llista=_RELLENO_V53[mon]||[["amb els amics"
 const _paraulesContingutV53=t=>t.toLowerCase().replace(/[.,?]/g,' ').replace(/(^|\s)(l|d)'/g,'$1').split(/\s+/).filter(w=>w.length>=4&&!['perquè','vull','vols','volem','voleu','volen','agrada','agraden','aquesta','també','meves','nostra','nostre'].includes(w));
 const _motiuNetV53=base=>{const baseP=_paraulesContingutV53(base);const verbBase=marc.verb.split(' ')[0];for(let k=0;k<marc.motius.length;k++){const cand=marc.motius[(pos+nivell+k)%marc.motius.length];const candP=_paraulesContingutV53(cand);if(candP.includes(verbBase))continue;if(candP.some(w=>baseP.some(b=>w===b||(w.length>=5&&b.length>=5&&w.slice(0,5)===b.slice(0,5))||(w.length>=5&&b.startsWith(w.slice(0,4))&&['cuina','recepta'].includes(w)))))continue;return _motiuPersonaV53(cand,pregunta?2:null);}const iM=pregunta?2:idxPersona;return (pos+nivell)%2===0?['em','et','li','li','ens','us','els','li'][iM]+' ve de gust fer-ho':['tinc','tens','té','té','tenim','teniu','tenen','té'][iM]+' ganes de fer-ho';};
 const muntarV53=()=>{const parts=[];const triats=[];_tipusUsatsV53.length=0;for(let i=0;i<rellenos;i++){const r=_rellenoV53(i,triats);if(r)triats.push(r);}parts.push(...triats);if(temps)parts.push(temps);let t=nucli+(parts.length?' '+parts.join(' '):'');if(perque)t+=' perquè '+_motiuNetV53(t);return t+(pregunta?'?':'.');};
-const _lowNucliV53=' '+nucli.toLowerCase().replace(/[.,?]/g,' ').replace(/(^|\s)(l|d)'/g,'$1')+' ';const _verbTxtV53=pregunta?(_CONJ_V53[marc.verb]||_CONJ_V53.fer)[2]:verb;let _verbPosV53=_lowNucliV53.indexOf(' '+_verbTxtV53.toLowerCase()+' ');if(_verbPosV53<0)_verbPosV53=_lowNucliV53.indexOf(_verbTxtV53.toLowerCase());if(_verbPosV53<0)_verbPosV53=0;let _persPosV53;if(pregunta)_persPosV53=0;else if(subjecte){_persPosV53=_lowNucliV53.indexOf(' '+subjecte.trim()+' ');if(_persPosV53<0)_persPosV53=Math.max(0,_verbPosV53-0.5);}else _persPosV53=Math.max(0,_verbPosV53-0.5);const _extraV53=[pregunta?{emoji:'❓',etiqueta:'qui',i:0}:{emoji:{jo:'👤',tu:'👉',ell:'👨',ella:'👩',nosaltres:'🫂',vosaltres:'👫',ells:'👬',voste:'🧑'}[persona],etiqueta:persona==='voste'?'vostè':persona,i:_persPosV53},{emoji:'🎯',etiqueta:marc.verb,i:_verbPosV53}];
+const _lowNucliV53=' '+nucli.toLowerCase().replace(/[.,?]/g,' ').replace(/(^|\s)(l|d)'/g,'$1')+' ';const _verbTxtV53=pregunta?(_CONJ_V53[marc.verb]||_CONJ_V53.fer)[2]:verb;let _verbPosV53=_lowNucliV53.indexOf(' '+_verbTxtV53.toLowerCase()+' ');if(_verbPosV53<0)_verbPosV53=_lowNucliV53.indexOf(_verbTxtV53.toLowerCase());if(_verbPosV53<0)_verbPosV53=0;let _persPosV53;if(pregunta)_persPosV53=0;else if(subjecte){_persPosV53=_lowNucliV53.indexOf(' '+subjecte.trim()+' ');if(_persPosV53<0)_persPosV53=Math.max(0,_verbPosV53-0.5);}else _persPosV53=Math.max(0,_verbPosV53-0.5);const _extraV53=[pregunta?{emoji:'❓',etiqueta:'qui',i:0}:{emoji:{jo:'👤',tu:'👉',ell:'👨',ella:'👩',nosaltres:'🫂',vosaltres:'👫',ells:'👬',voste:'🧑'}[persona],etiqueta:persona==='voste'?'vostè':persona,i:_persPosV53},{emoji:({dirigir:'🧭',pilotar:'🛩️',fer:'🔨',invertir:'📈','fer servir':'🧰',estudiar:'📖',crear:'✨',ajudar:'🤲',cuidar:'💚',viure:'🏡',creure:'💭',aprendre:'🎓',protegir:'🛡️',preparar:'🗂️',cuinar:'🍳',tocar:'🎶',mirar:'👀',nedar:'🏊',pujar:'🧗',anar:'🚶'}[marc.verb]||'🎯'),etiqueta:marc.verb,i:_verbPosV53}];
 const _calMesV53=()=>_solucioVisualV53(muntarV53(),target,_extraV53).solucio.length<target;
 if(_calMesV53())rellenos=1;
 if(_calMesV53()&&!pregunta)perque=true;
@@ -297,4 +314,37 @@ function comprarPack(id,preu){if(TESTEO_LIBRE){const pack0=PACKS_BOTIGA.find(p=>
 window.devSaltarNivell=function(n){estat.progres.nivellActualMapa=n;estat.progres.frasesDesDeUltimNivell=0;guardarEstat();actualitzarUI();renderMapa();mostrarMissatge('DEV: Nivell '+n+' desbloquejat');};
 window.devDesbloquejarTot=function(){estat.progres.nivellActualMapa=100;guardarEstat();actualitzarUI();renderMapa();mostrarMissatge('DEV: Tots els nivells desbloquejats');};
 window.devEnergia=function(){estat.progres.energia=9999;guardarEstat();actualitzarUI();mostrarMissatge('DEV: Energia infinita');};
+
+// ACCESSIBILITAT: cobreix l'HTML generat dinàmicament (targetes, missions,
+// emojis, cercador) sense canviar el disseny: rol, focus i teclat.
+function millorarAccessibilitat(root){
+  const scope=root&&root.querySelectorAll?root:document;
+  scope.querySelectorAll('img:not([alt])').forEach(img=>{img.alt='';});
+  scope.querySelectorAll('input:not([aria-label])').forEach(inp=>{
+    const etiqueta=inp.id==='cerca-biblioteca'?'Cerca a la biblioteca':inp.id==='prod-frase'?'Escriu la teva frase sencera en català':(inp.placeholder||inp.id||'Camp de text');
+    inp.setAttribute('aria-label',etiqueta);});
+  scope.querySelectorAll('[onclick]').forEach(el=>{
+    if(/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(el.tagName))return;
+    if(!el.hasAttribute('role'))el.setAttribute('role','button');
+    if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');
+    if(!el.hasAttribute('aria-label')){
+      const nom=(el.getAttribute('title')||el.textContent||'').replace(/\s+/g,' ').trim();
+      if(nom)el.setAttribute('aria-label',nom.slice(0,120));}
+    if(!el.dataset.a11yTeclat){el.dataset.a11yTeclat='1';
+      el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();el.click();}});}});
+  scope.querySelectorAll('.emoji-item:not([aria-label])').forEach(el=>{
+    const nom=el.querySelector('.emoji-name')?.textContent?.trim();
+    if(nom&&nom!=='???')el.setAttribute('aria-label',nom);});
+  scope.querySelectorAll('.nav-item').forEach(b=>{
+    if(b.classList.contains('active'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+}
+if(typeof document!=='undefined'&&document.addEventListener){
+  const _a11yInit=()=>{millorarAccessibilitat(document);
+    if(window.MutationObserver&&document.body){
+      let pendent=false;
+      new MutationObserver(()=>{if(pendent)return;pendent=true;
+        requestAnimationFrame(()=>{pendent=false;millorarAccessibilitat(document);});})
+        .observe(document.body,{childList:true,subtree:true});}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_a11yInit);else _a11yInit();
+}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(e=>console.log('SW error:',e));});}
