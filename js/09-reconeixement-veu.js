@@ -1,4 +1,4 @@
-// js/09-reconeixement-veu.js - Parlem 1.16 · mòdul 9/10
+// js/09-reconeixement-veu.js - Parlem 1.17 · mòdul 9/11
 // Producció corregida per reconeixement de veu del navegador
 // (SpeechRecognition / webkitSpeechRecognition), sense servidor ni comptes.
 // Demana fins a 5 alternatives i puntua la que millor encaixa amb la frase.
@@ -16,6 +16,8 @@ function _senseAccents(w){return w.normalize('NFD').replace(/[\u0300-\u036f]/g,'
 // -r final feble no han de comptar com si fossin paraules diferents.
 function _formaFoneticaParla(w){
   let s=_senseAccents(String(w||'').toLowerCase().replace(/ç/g,'s'));
+  const subs=_pv('reconeixement.formaFonetica.substitucions',null);
+  if(subs&&typeof _aplicarSubstitucions==='function'){const out=_aplicarSubstitucions(s,subs);if(out!==null){s=out;if(s.length>=5)s=s.replace(/r$/,'');return s;}}
   s=s.replace(/l·l/g,'ll').replace(/ny/g,'ñ');
   s=s.replace(/tg|tj/g,'ʎ').replace(/ll/g,'ʎ')
     .replace(/([aeiou])y([aeiou])/g,'$1ʎ$2').replace(/y/g,'i').replace(/ʎ/g,'y');
@@ -53,7 +55,7 @@ const _PARELLES_PARLA={
 };
 function _creditParelleParla(o,d){
   const clau=[_senseAccents(o),_senseAccents(d)].sort().join('|');
-  return _PARELLES_PARLA[clau]||0;
+  return _pv('reconeixement.parelles',_PARELLES_PARLA)[clau]||0;
 }
 // Crèdit d'una paraula objectiu contra una de dita (o contra 2-3 de
 // enganxades, quan el reconeixedor parteix una paraula llarga).

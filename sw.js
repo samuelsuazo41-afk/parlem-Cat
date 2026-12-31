@@ -1,8 +1,8 @@
-// sw.js - Parlem 1.16
-// Versió única de l'app: 1.16 (index carrega mòduls js/01..10 ?v=1.16, main.js declara
-// PARLEM_VERSION='1.16' i la cache és parlem-v1.16). En cada entrega puja els
+// sw.js - Parlem 1.17
+// Versió única de l'app: 1.17 (index carrega mòduls js/01..11 ?v=1.17, main.js declara
+// PARLEM_VERSION='1.17' i la cache és parlem-v1.17). En cada entrega puja els
 // tres llocs alhora. Instal·lació resilient: un fitxer que falli no tomba la cache.
-const CACHE_NAME = 'parlem-v1.16';
+const CACHE_NAME = 'parlem-v1.17';
 const URLS_TO_CACHE = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const URLS_TO_CACHE = [
   './js/08-accessibilitat.js',
   './js/09-reconeixement-veu.js',
   './js/10-metriques-produccio.js',
+  './js/11-plantilla.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -31,7 +32,8 @@ const URLS_TO_CACHE = [
   './data/idioma.json',
   './data/diccionari_emoji.json',
   './data/esquema-v2.json',
-  './data/textos_ui.json'
+  './data/textos_ui.json',
+  './data/paquet_idioma.json'
 ];
 
 // Instal·lació: cachejar només lo que existeix

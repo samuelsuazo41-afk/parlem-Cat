@@ -1,9 +1,11 @@
 {
  "name": "parlem",
- "version": "1.16.0",
+ "version": "1.17.0",
  "private": true,
  "description": "Parlem - Aprèn català amb emojis (PWA sense backend)",
  "scripts": {
-  "test": "node tests/parlem-audit.test.js"
+  "test": "node tests/parlem-audit.test.js",
+  "auditoria": "node tools/auditoria-idioma.js",
+  "crear-idioma": "node tools/crear-idioma.js"
  }
 }

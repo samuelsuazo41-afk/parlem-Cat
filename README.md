@@ -14,10 +14,10 @@ la Producció corregeix per regles els errors freqüents declarats (v1.15).
 ## Estructura
 
 - `index.html` — estructura, estils i secció Producte.
-- `main.js` — bootstrap; la lògica viu a `js/01..10` (estat/config,
+- `main.js` — bootstrap; la lògica viu a `js/01..11` (estat/config,
   dades/navegació, mapa/missions/biblioteca, motor de frases, mini-joc/veu,
   motor/pla, lectura/gramàtica/botiga, accessibilitat, reconeixement de veu,
-  mètriques locals/producció per regles/veu enchufable),
+  mètriques locals/producció per regles/veu enchufable, plantilla: paquet de idioma i gloses),
   carregats en ordre des d'`index.html` sense build i amb àmbit global
   (els `onclick` inline segueixen funcionant).
 - `sw.js` — service worker de la PWA (cache versionada, instal·lació resilient).
@@ -62,12 +62,12 @@ i peaje d'avanç suau (25→47 encerts).
 
 ## Versionat i cache
 
-Versió única de l'app: **1.16** (font: `data/idioma.json`). Ha de coincidir en:
+Versió única de l'app: **1.17** (font: `data/idioma.json`). Ha de coincidir en:
 
-1. `index.html`: `main.js?v=1.16`
-2. `main.js`: `PARLEM_VERSION='1.16'`
-3. `sw.js`: `CACHE_NAME='parlem-v1.16'` (i `version` al `manifest.json`,
-   `package.json` 1.16.0 i `versio` a `data/idioma.json`; els tests fallen si divergeixen)
+1. `index.html`: `main.js?v=1.17`
+2. `main.js`: `PARLEM_VERSION='1.17'`
+3. `sw.js`: `CACHE_NAME='parlem-v1.17'` (i `version` al `manifest.json`,
+   `package.json` 1.17.0 i `versio` a `data/idioma.json`; els tests fallen si divergeixen)
 
 En cada entrega puja la versió als tres llocs alhora i recarrega dues vegades
 a la PWA instal·lada per veure l'últim. Els sufixos V48/V49/V53 en noms interns
@@ -97,6 +97,15 @@ Si el dispositiu no el suporta, avisa i es segueix com fins ara.
 Copyright del propietari, tots els drets reservats (veure `LICENSE`).
 Que el codi sigui visible no dona permís per copiar-lo, vendre'l ni fer-ne
 versions. Per a llicència o compra, contacta amb el propietari.
+
+## Novetats v1.17: plantilla fins al 9, Parlem intacta
+
+- Paquet de idioma com a dades, motor de gloses pont amb retirada gradual
+  i pipeline `tools/` (auditoria per idioma + esquelet de idioma nou).
+- Identitat demostrada: les 2.500 frases són les mateixes que a v1.16
+  (hash als tests), amb paquet carregat i amb fallback. Veu 0,87,
+  Digues-la, mètriques, producció i testeo lliure com estaven.
+- Nota de plantilla estimada 9,0/10 (v1.16: 7,8); detall a PLANTILLA.md.
 
 ## Novetats v1.16: reconeixement de veu
 
@@ -135,17 +144,30 @@ versions. Per a llicència o compra, contacta amb el propietari.
   (config a `data/idioma.json` → `veuNeuronal`); sense proveïdor o si falla,
   cau a la veu del dispositiu ca-ES 0,87 com fins ara.
 
-## Plantilla per a altres idiomes (v1.16)
+## Plantilla per a altres idiomes (v1.17)
 
-- Configuració per idioma a `data/idioma.json`; `main.js` la llegeix en
-  arrencar amb valors per defecte equivalents si falla la càrrega (offline).
-- Esquema de dades v2 a `data/esquema-v2.json`, validat als tests. Els camps
-  v2 són opcionals i no trenquen els v1; la mostra migrada viu a
-  `objectes_v2_mostra` de cada marc i `glosa_pont` a biblioteca/plantilles.
-- Diccionari emoji com a dades (`data/diccionari_emoji.json`). Els marcos
-  verbo-objecte ja eren dades (`marcs_compatibles`). Queda en codi la
-  morfologia catalana (conjugacions, fonètica de veu): és específica de
-  l'idioma i cada app nova l'ha de substituir, no traduir.
+Guia completa, cost d'un idioma nou i documentació comercial a
+`PLANTILLA.md`. Resum:
+
+- Configuració per idioma a `data/idioma.json`; es llegeix en arrencar amb
+  valors per defecte equivalents si falla la càrrega (offline).
+- **Paquet de idioma com a dades** a `data/paquet_idioma.json`
+  (`parlem-paquet-idioma-v1`): persones, articles/gènere/plural,
+  conjugacions del motor (imperfet, condicional, subjuntiu amb
+  disparadors), clítics, fonètica de veu i toleràncies de reconeixement.
+  El motor el llegeix (`js/11-plantilla.js`, `_pv`) amb fallback equivalent
+  embegut; els tests comproven identitat de les 2.500 frases contra v1.16
+  amb paquet i amb fallback, sense deriva. Parlem com a app no canvia.
+- Esquema de dades v2 a `data/esquema-v2.json`, validat als tests, amb
+  **motor de gloses pont** (retirada gradual A1 sempre, A2 a toc, B1
+  oculta) i mostra real es→en a `data/gloses_exemple_es_en.json` que
+  Parlem no carrega: sense idioma pont no es mostra res.
+- **Pipeline** a `tools/`: `auditoria-idioma.js` audita qualsevol idioma
+  amb els mateixos criteris i `crear-idioma.js` genera l'esquelet de dades
+  d'un idioma nou sense tocar el motor.
+- Diccionari emoji i marcos verbo-objecte com a dades. Queden en codi les
+  regles del sistema (slots gramaticals, fórmula, alineació de veu,
+  estructura de correcció) i el fallback de les taules; veure PLANTILLA.md.
 - Repetició espaiada que governa el pla: les fallades (+1/+3/+7 nivells)
   prioritzen els slots de repàs del pla de frases (màxim 2 per nivell),
   surten de la cua en encertar i Missions mostra deguts i proper repàs.

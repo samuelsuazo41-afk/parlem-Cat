@@ -1,4 +1,4 @@
-// Parlem 1.16 - auditoria executable sense dependències: node tests/parlem-audit.test.js
+// Parlem 1.17 - auditoria executable sense dependències: node tests/parlem-audit.test.js
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -16,8 +16,8 @@ const banco = json('data/banco_lectura.json');
 const tips = json('data/tips.json');
 json('data/biblioteca_emoji.json'); json('data/categories_emoji.json'); json('data/botiga_emoji.json');
 const manifest = json('manifest.json');
-const idioma=json('data/idioma.json');const diccionari=json('data/diccionari_emoji.json');const esquema=json('data/esquema-v2.json');const textos=json('data/textos_ui.json');
-const MODULS=['01-estat-config','02-dades-navegacio','03-mapa-missions-biblioteca','04-motor-frases','05-minijoc-veu','06-motor-plan','07-lectura-gramatica-botiga','08-accessibilitat','09-reconeixement-veu','10-metriques-produccio'];
+const idioma=json('data/idioma.json');const paquet=json('data/paquet_idioma.json');const glosesExemple=json('data/gloses_exemple_es_en.json');const diccionari=json('data/diccionari_emoji.json');const esquema=json('data/esquema-v2.json');const textos=json('data/textos_ui.json');
+const MODULS=['01-estat-config','02-dades-navegacio','03-mapa-missions-biblioteca','04-motor-frases','05-minijoc-veu','06-motor-plan','07-lectura-gramatica-botiga','08-accessibilitat','09-reconeixement-veu','10-metriques-produccio','11-plantilla'];
 const mainBootstrap=read('main.js');
 const main=MODULS.map(m=>read('js/'+m+'.js')).join('\n')+'\n'+mainBootstrap;
 check('JSON de data/ + manifest vàlids (incl. idioma/diccionari/esquema v2)', () => {});
@@ -50,12 +50,12 @@ check('vocabulari de lectures preservat (2.321 elements)', () => {
 
 // 2. Versionat coherent i testeo encès a propòsit
 const index = read('index.html'), sw = read('sw.js');
-check('versionat coherent 1.16 a index/mòduls/sw/manifest', () => {
-  assert.ok(index.includes('main.js?v=1.16'));
-  for (const m of MODULS) assert.ok(index.includes('js/'+m+'.js?v=1.16'), m);
-  assert.ok(main.includes("PARLEM_VERSION='1.16'"));
-  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.16'"));
-  assert.strictEqual(manifest.version, '1.16');
+check('versionat coherent 1.17 a index/mòduls/sw/manifest', () => {
+  assert.ok(index.includes('main.js?v=1.17'));
+  for (const m of MODULS) assert.ok(index.includes('js/'+m+'.js?v=1.17'), m);
+  assert.ok(main.includes("PARLEM_VERSION='1.17'"));
+  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.17'"));
+  assert.strictEqual(manifest.version, '1.17');
   for (const vell of ['main.js?v=36', 'parlem-v1.9', 'v1.3.1']) {
     assert.ok(!index.includes(vell) && !main.includes(vell) && !sw.includes(vell), vell);
   }
@@ -78,7 +78,7 @@ global.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { sto
 global.addEventListener = () => {};
 global.speechSynthesis = { getVoices: () => [], cancel: () => {}, speak: () => {} };
 global.SpeechSynthesisUtterance = function () {};
-let src = main + `\n;globalThis.__api={plan:_planFraseNivell,planRepas:_planAmbRepas,registrarFallada:_registrarFalladaRepas,marcarFet:_marcarRepasFet,cua:_repasCua,deguts:_repasDegutsUnics,compararParla,triarAlternativaParla,corregirProduccio,registrarMetrica,resumMetriques,metriquesCSV,registrarVeuNeuronalParlem,encerts:encertsNecessarisPerNivell,set:(t,m,b,c,d)=>{if(d)_setDiccionariEmoji(d);TEMES_JOC=t.nivells;TEMES_PER_NIVELL={};t.nivells.forEach(x=>TEMES_PER_NIVELL[x.nivell]=x);FRASES_MINIJOC=m.frases;MARCS_COMPATIBLES=m.marcs_compatibles;BIBLIOTECA_PLA=b;CATEGORIES_TOTS=c;}};`;
+let src = main + `\n;globalThis.__api={plan:_planFraseNivell,planRepas:_planAmbRepas,registrarFallada:_registrarFalladaRepas,marcarFet:_marcarRepasFet,cua:_repasCua,deguts:_repasDegutsUnics,compararParla,triarAlternativaParla,corregirProduccio,setPaquet:_setPaquetIdioma,modeGlosa:_modeGlosa,glosaVisible:_glosaVisible,textGlosa:_textGlosa,glosaPerForma:_glosaPerForma,prepararVeu:_prepararTextVeu,formaFonetica:_formaFoneticaParla,flexionarEmocio,registrarMetrica,resumMetriques,metriquesCSV,registrarVeuNeuronalParlem,encerts:encertsNecessarisPerNivell,set:(t,m,b,c,d)=>{if(d)_setDiccionariEmoji(d);TEMES_JOC=t.nivells;TEMES_PER_NIVELL={};t.nivells.forEach(x=>TEMES_PER_NIVELL[x.nivell]=x);FRASES_MINIJOC=m.frases;MARCS_COMPATIBLES=m.marcs_compatibles;BIBLIOTECA_PLA=b;CATEGORIES_TOTS=c;}};`;
 eval(src);
 __api.set(temes, minijoc, json('data/biblioteca_emoji.json'), json('data/categories_emoji.json'), diccionari);
 
@@ -104,7 +104,7 @@ check('2.500 frases: 25 úniques per nivell, 0 trencades, sostre 7 emojis', () =
   assert.ok(diana <= 10, `emoji diana de farciment massa freqüent: ${diana}`);
 });
 
-check('gramàtica generada per bloc (v1.16)', () => {
+check('gramàtica generada per bloc (v1.17)', () => {
   const W = w => new RegExp("(?<![a-zà-ÿ'])" + w + "(?![a-zà-ÿ'])", 'i');
   const marques = {
     negacio: W('no'), pero: W('però'), si: W('si'), quan: W('quan'),
@@ -139,7 +139,7 @@ check('configuració per idioma coherent (plantilla v2)', () => {
   assert.strictEqual(idioma.localeVeu, 'ca-ES');
   assert.strictEqual(idioma.ritmeVeu, 0.87);
   assert.strictEqual(idioma.testeoLliure, true);
-  assert.strictEqual(idioma.cache, 'parlem-v1.16');
+  assert.strictEqual(idioma.cache, 'parlem-v1.17');
   assert.strictEqual(idioma.progressio.peaje.total, 3600);
   assert.deepStrictEqual(idioma.progressio.repasFalladesIntervals, [1,3,7]);
   assert.ok(main.includes('aplicarConfigIdioma') && main.includes("data/idioma.json"));
@@ -159,7 +159,7 @@ check('esquema de dades v2 validable', () => {
   const bib = json('data/biblioteca_emoji.json');
   assert.ok(bib.every(e => 'glosa_pont' in e && 'genere' in e));
 });
-check('varietat v1.16: sense ranura fixa ni motiu positiu en negació', () => {
+check('varietat v1.17: sense ranura fixa ni motiu positiu en negació', () => {
   const textos = TEXTOS_V111.map(x => x.text);
   const comptaText = s => textos.filter(t => t.includes(s)).length;
   assert.ok(comptaText('però amb un somriure') <= 15, 'somriure ' + comptaText('però amb un somriure'));
@@ -173,8 +173,8 @@ check('varietat v1.16: sense ranura fixa ni motiu positiu en negació', () => {
 });
 check('font única: package.json i versions alineades', () => {
   const pkg = json('package.json');
-  assert.strictEqual(pkg.version, '1.16.0');
-  assert.strictEqual(idioma.versio, '1.16');
+  assert.strictEqual(pkg.version, '1.17.0');
+  assert.strictEqual(idioma.versio, '1.17');
 });
 
 check('món 22 Emocions i relacions: rotació 8 de 22 i supervivència intacta', () => {
@@ -200,12 +200,13 @@ check('món 22 Emocions i relacions: rotació 8 de 22 i supervivència intacta',
 });
 
 
-check('mòduls js/01..10 presents i precachejats', () => {
+check('mòduls js/01..11 presents i precachejats', () => {
   for (const m of MODULS) {
     assert.ok(fs.existsSync(path.join(ROOT,'js',m+'.js')), m);
     assert.ok(sw.includes("'./js/"+m+".js'"), 'sw '+m);
   }
   assert.ok(sw.includes("'./data/textos_ui.json'"));
+  assert.ok(sw.includes("'./data/paquet_idioma.json'"));
   for (const fn of ['_planFraseNivell','novaFraseMinijoc','generarLectura','renderBotiga','millorarAccessibilitat','diguesLaFrase','compararParla'])
     assert.ok(main.includes('function '+fn), fn);
 });
@@ -249,7 +250,7 @@ check('compararParla: exacta, accent, canviada i ordre', () => {
   assert.ok(main.includes('webkitSpeechRecognition') && main.includes("rec.lang=CONFIG_IDIOMA.localeVeu"));
   assert.ok(textos.parla_no_disponible.includes('sense bloqueig'));
 });
-check('reconeixement v1.16: alternatives i tolerància fonètica', () => {
+check('reconeixement v1.17: alternatives i tolerància fonètica', () => {
   // Cas real de Samuel: abans 50/100 amb al->el com a error sencer.
   const real = __api.compararParla('Al parc fas exercici.', 'el parc fas és el sexy', 1);
   assert.strictEqual(real.puntuacio, 77, 'cas real ' + real.puntuacio);
@@ -326,12 +327,104 @@ check('veu neuronal enchufable amb caiguda a dispositiu', () => {
   assert.throws(() => __api.registrarVeuNeuronalParlem({}));
   assert.ok(__api.registrarVeuNeuronalParlem({ sintetitzar: async () => null }));
 });
-check('accessibilitat v1.16: tàctil, contrast i estats', () => {
+check('accessibilitat v1.17: tàctil, contrast i estats', () => {
   assert.ok(index.includes('min-height:44px') && index.includes('min-height:48px'));
   assert.ok(!index.includes('color:#666'), 'contrast baix residual');
   assert.ok(main.includes("aria-pressed") && main.includes('aria-valuenow'));
   const readme = read('README.md');
   assert.ok(readme.includes('Checklist lector de pantalla'));
+});
+
+check('plantilla v1.17: paquet de idioma com a dades, sense deriva', () => {
+  assert.strictEqual(paquet.esquema, 'parlem-paquet-idioma-v1');
+  assert.strictEqual(paquet.codi, 'ca');
+  assert.strictEqual(idioma.paquetIdioma, 'data/paquet_idioma.json');
+  assert.ok(main.includes("data/paquet_idioma.json") && main.includes('_setPaquetIdioma'));
+  assert.strictEqual(Object.keys(paquet.morfologia.conjugarInfinitiu).length, 25);
+  assert.strictEqual(Object.keys(paquet.morfologia.subjuntiu.taula).length, 25);
+  assert.strictEqual(paquet.morfologia.subjuntiu.disparadors.general.length, 7);
+  assert.strictEqual(paquet.morfologia.subjuntiu.disparadors.emocions_relacions[0], "M'alegra que ");
+  assert.strictEqual(paquet.reconeixement.parelles['al|el'], 0.7);
+  assert.strictEqual(paquet.morfologia.produccio.nomsGenere.problema, 'm');
+  assert.strictEqual(paquet.morfologia.produccio.clitics.regles.length, 4);
+  assert.ok(paquet.foneticaVeu.substitucions.length >= 20);
+  assert.deepStrictEqual(paquet.gloses.retirada, { a1: 'sempre', a2: 'toc', b1: 'oculta' });
+});
+check('identitat v1.16: mateixes 2.500 frases amb paquet i amb fallback', () => {
+  const crypto = require('crypto');
+  const hashPla = () => {
+    const files = [];
+    for (let n = 1; n <= 100; n++) for (let p = 0; p < 25; p++) {
+      const f = __api.plan(n, p);
+      files.push(n + '|' + p + '|' + f.text + '|' + (f.solucio || []).join(''));
+    }
+    return crypto.createHash('sha256').update(files.join('\n')).digest('hex');
+  };
+  const HASH_V116 = '132bdd6e2de0d9cd515963192757af84a6497120a5387e4370ef471a45f8ae4e';
+  __api.setPaquet(null);
+  assert.strictEqual(hashPla(), HASH_V116, 'fallback idèntic a v1.16');
+  __api.setPaquet(paquet);
+  assert.strictEqual(hashPla(), HASH_V116, 'paquet idèntic a v1.16');
+  // Veu, reconeixement, emocions i producció: mateix resultat amb i sense paquet.
+  const casosVeu = ['La maduixa és a la platja, però vull nyam.', 'El germà juga amb la lluna perquè li agrada.'];
+  const casosParla = [['Al parc fas exercici.', 'el parc fas és el sexy', 1],
+    ['Vaig amb la família', 'vaig en la familia', 50]];
+  const casosProd = ['Ell me dona el llibre perquè estudio.', 'La problema és gran perquè és nou.'];
+  const recull = () => JSON.stringify({
+    veu: casosVeu.map(x => __api.prepararVeu(x)),
+    parla: casosParla.map(([a, b, n]) => __api.compararParla(a, b, n).puntuacio),
+    prod: casosProd.map(x => __api.corregirProduccio(x, 40).errors.map(e => e.tipus + e.trobat)),
+    emo: [__api.flexionarEmocio('content', 'f', true), __api.flexionarEmocio('feliç', 'm', true)] });
+  const ambPaquet = recull();
+  __api.setPaquet(null);
+  assert.strictEqual(recull(), ambPaquet, 'veu/reconeixement/producció idèntics');
+  __api.setPaquet(paquet);
+});
+check('gloses pont: retirada gradual i mostra es→en, Parlem sense res nou', () => {
+  assert.strictEqual(__api.modeGlosa(1), 'sempre');
+  assert.strictEqual(__api.modeGlosa(40), 'toc');
+  assert.strictEqual(__api.modeGlosa(80), 'oculta');
+  // Parlem: sense idioma pont, mai visible.
+  assert.strictEqual(__api.glosaVisible(1, {}), false);
+  assert.strictEqual(__api.textGlosa({ glosa_pont: 'hello' }, 1, {}), null);
+  // App amb pont (es→en): A1 sempre, A2 a toc, B1 oculta per defecte.
+  const op = { idiomaPont: 'en' };
+  assert.strictEqual(__api.glosaVisible(1, op), true);
+  assert.strictEqual(__api.glosaVisible(40, op), false);
+  assert.strictEqual(__api.glosaVisible(40, { ...op, demanada: true }), true);
+  assert.strictEqual(__api.glosaVisible(80, op), false);
+  assert.strictEqual(__api.glosaVisible(80, { ...op, demanada: true }), true);
+  const f1 = glosesExemple.frases[0];
+  assert.strictEqual(__api.textGlosa(f1, f1.nivell, op), "Hello, I'm new in the city.");
+  const f80 = glosesExemple.frases.find(f => f.nivell === 80);
+  assert.strictEqual(__api.textGlosa(f80, 80, op), null);
+  assert.strictEqual(__api.textGlosa(f80, 80, { ...op, demanada: true }),
+    "I'm looking for a flat with natural light.");
+  assert.strictEqual(__api.glosaPerForma('ciudad', glosesExemple.formes), 'city');
+  assert.strictEqual(__api.glosaPerForma('inexistent', glosesExemple.formes), '');
+  // Esquema v2 amb gloses reals de mostra.
+  for (const marc of glosesExemple.marcs) {
+    assert.ok(marc.glosa_pont && 'disparador' in marc && 'contrast_pont' in marc);
+    for (const o of marc.objectes_v2_mostra)
+      assert.ok(o.lema && o.genere && o.glosa_pont && Array.isArray(o.clitics));
+  }
+});
+check('pipeline plantilla: auditoria per idioma i esquelet de idioma nou', () => {
+  const { execFileSync } = require('child_process');
+  const out = execFileSync(process.execPath,
+    [path.join(ROOT, 'tools', 'auditoria-idioma.js')], { encoding: 'utf8' });
+  assert.ok(out.includes('132bdd6e2de0d9cd515963192757af84a6497120a5387e4370ef471a45f8ae4e'), out);
+  assert.ok(out.includes('OK'));
+  const fs2 = require('fs'), os = require('os');
+  const dir = fs2.mkdtempSync(path.join(os.tmpdir(), 'parlem-idioma-'));
+  execFileSync(process.execPath, [path.join(ROOT, 'tools', 'crear-idioma.js'),
+    '--codi', 'es', '--pont', 'en', '--marca', 'Hablemos', '--sortida', path.join(dir, 'es')],
+    { encoding: 'utf8' });
+  const nouIdioma = JSON.parse(fs2.readFileSync(path.join(dir, 'es', 'data', 'idioma.json'), 'utf8'));
+  assert.strictEqual(nouIdioma.idiomaPont, 'en');
+  assert.ok(fs2.existsSync(path.join(dir, 'es', 'data', 'paquet_idioma.json')));
+  assert.ok(fs2.existsSync(path.join(dir, 'es', 'CHECKLIST.md')));
+  assert.ok(read('PLANTILLA.md').includes('crear-idioma'));
 });
 
 console.log(`\n${passed} comprovacions en verd.`);

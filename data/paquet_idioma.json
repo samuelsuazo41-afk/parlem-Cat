@@ -1,0 +1,932 @@
+{
+ "esquema": "parlem-paquet-idioma-v1",
+ "versio": "1.17",
+ "codi": "ca",
+ "idiomaPont": null,
+ "nota": "Paquet de idioma com a dades (plantilla v1.17). Font de veritat de la morfologia i la fonètica que abans vivien només en codi. El motor el llegeix en arrencar (data/paquet_idioma.json, js/11-plantilla.js) i cau a taules equivalents embegudes si la càrrega falla: Parlem no canvia ni una frase (test d'identitat contra v1.16). Per a un idioma nou es substitueix aquest fitxer i el fallback, no el motor.",
+ "persones": {
+  "ordre": [
+   "jo",
+   "tu",
+   "ell",
+   "ella",
+   "nosaltres",
+   "vosaltres",
+   "ells",
+   "voste"
+  ],
+  "text": {
+   "jo": "Jo",
+   "tu": "Tu",
+   "ell": "Ell",
+   "ella": "Ella",
+   "nosaltres": "Nosaltres",
+   "vosaltres": "Vosaltres",
+   "ells": "Ells",
+   "voste": "Vostè"
+  }
+ },
+ "articles": {
+  "definit": {
+   "m": "el",
+   "f": "la",
+   "mPlural": "els",
+   "fPlural": "les",
+   "apostrof": "l'"
+  },
+  "indefinit": {
+   "m": "un",
+   "f": "una",
+   "mPlural": "uns",
+   "fPlural": "unes"
+  },
+  "apostrofDavantVocal": true,
+  "excepcions": {
+   "tisores": "les tisores"
+  },
+  "nomsPersona": {
+   "m": [
+    "fill",
+    "germà",
+    "amic",
+    "avi",
+    "nen",
+    "noi",
+    "pare",
+    "home",
+    "cosí",
+    "oncle",
+    "nebot"
+   ],
+   "f": [
+    "filla",
+    "germana",
+    "amiga",
+    "àvia",
+    "nena",
+    "noia",
+    "mare",
+    "dona",
+    "cosina",
+    "tia",
+    "neboda"
+   ]
+  }
+ },
+ "morfologia": {
+  "conjugarInfinitiu": {
+   "ballar": [
+    "balla",
+    "ballen"
+   ],
+   "cantar": [
+    "canta",
+    "canten"
+   ],
+   "jugar": [
+    "juga",
+    "juguen"
+   ],
+   "menjar": [
+    "menja",
+    "mengen"
+   ],
+   "beure": [
+    "beu",
+    "beuen"
+   ],
+   "córrer": [
+    "corre",
+    "corren"
+   ],
+   "correr": [
+    "corre",
+    "corren"
+   ],
+   "nedar": [
+    "neda",
+    "neden"
+   ],
+   "llegir": [
+    "llegeix",
+    "llegeixen"
+   ],
+   "escriure": [
+    "escriu",
+    "escriuen"
+   ],
+   "dormir": [
+    "dorm",
+    "dormen"
+   ],
+   "cuinar": [
+    "cuina",
+    "cuinen"
+   ],
+   "saltar": [
+    "salta",
+    "salten"
+   ],
+   "riure": [
+    "riu",
+    "riuen"
+   ],
+   "somriure": [
+    "somriu",
+    "somriuen"
+   ],
+   "caminar": [
+    "camina",
+    "caminen"
+   ],
+   "parlar": [
+    "parla",
+    "parlen"
+   ],
+   "escoltar": [
+    "escolta",
+    "escolten"
+   ],
+   "mirar": [
+    "mira",
+    "miren"
+   ],
+   "comprar": [
+    "compra",
+    "compren"
+   ],
+   "treballar": [
+    "treballa",
+    "treballen"
+   ],
+   "estudiar": [
+    "estudia",
+    "estudien"
+   ],
+   "viatjar": [
+    "viatja",
+    "viatgen"
+   ],
+   "meditar": [
+    "medita",
+    "mediten"
+   ],
+   "aixecar": [
+    "aixeca",
+    "aixequen"
+   ]
+  },
+  "pluralVerbs": {
+   "juga": "juguen",
+   "balla": "ballen",
+   "menja": "mengen",
+   "mira": "miren",
+   "porta": "porten",
+   "va": "van",
+   "fa": "fan",
+   "és": "són",
+   "esta": "estan",
+   "està": "estan",
+   "corre": "corren",
+   "llegeix": "llegeixen",
+   "escriu": "escriuen",
+   "dorm": "dormen",
+   "canta": "canten",
+   "neda": "neden",
+   "riu": "riuen",
+   "somriu": "somriuen",
+   "camina": "caminen",
+   "parla": "parlen",
+   "escolta": "escolten",
+   "compra": "compren",
+   "treballa": "treballen",
+   "estudia": "estudien",
+   "viatja": "viatgen",
+   "cuina": "cuinen",
+   "salta": "salten",
+   "beu": "beuen",
+   "troba": "troben",
+   "sent": "senten"
+  },
+  "imperfet": {
+   "arrelsEspecials": {
+    "fer": "fei",
+    "viure": "vivi",
+    "creure": "crei",
+    "aprendre": "apreni",
+    "dirigir": "dirigi",
+    "protegir": "protegi",
+    "invertir": "inverti",
+    "fer servir": "fei",
+    "agrair": "agraï"
+   },
+   "terminacions": [
+    "a",
+    "es",
+    "a",
+    "a",
+    "em",
+    "eu",
+    "en",
+    "a"
+   ],
+   "reglaAr": "arrel + av + terminació",
+   "reglaAltres": "arrel sense -re/-er/-ir + i + terminació"
+  },
+  "condicional": {
+   "arrels": {
+    "dirigir": "dirigir",
+    "pilotar": "pilotar",
+    "fer": "far",
+    "invertir": "invertir",
+    "fer servir": "far servir",
+    "estudiar": "estudiar",
+    "crear": "crear",
+    "ajudar": "ajudar",
+    "cuidar": "cuidar",
+    "viure": "viur",
+    "creure": "creur",
+    "aprendre": "aprendr",
+    "protegir": "protegir",
+    "preparar": "preparar",
+    "cuinar": "cuinar",
+    "tocar": "tocar",
+    "mirar": "mirar",
+    "nedar": "nedar",
+    "pujar": "pujar",
+    "anar": "anir",
+    "escoltar": "escoltar",
+    "acompanyar": "acompanyar",
+    "respectar": "respectar",
+    "agrair": "agrair",
+    "confiar": "confiar"
+   },
+   "terminacions": [
+    "ia",
+    "ies",
+    "ia",
+    "ia",
+    "íem",
+    "íeu",
+    "ien",
+    "ia"
+   ]
+  },
+  "subjuntiu": {
+   "taula": {
+    "dirigir": [
+     "dirigeixi",
+     "dirigeixis",
+     "dirigeixi",
+     "dirigim",
+     "dirigiu",
+     "dirigeixin"
+    ],
+    "pilotar": [
+     "piloti",
+     "pilotis",
+     "piloti",
+     "pilotem",
+     "piloteu",
+     "pilotin"
+    ],
+    "fer": [
+     "faci",
+     "facis",
+     "faci",
+     "fem",
+     "feu",
+     "facin"
+    ],
+    "invertir": [
+     "inverteixi",
+     "inverteixis",
+     "inverteixi",
+     "invertim",
+     "invertiu",
+     "inverteixin"
+    ],
+    "fer servir": [
+     "faci servir",
+     "facis servir",
+     "faci servir",
+     "fem servir",
+     "feu servir",
+     "facin servir"
+    ],
+    "estudiar": [
+     "estudiï",
+     "estudiïs",
+     "estudiï",
+     "estudiem",
+     "estudieu",
+     "estudiïn"
+    ],
+    "crear": [
+     "creï",
+     "creïs",
+     "creï",
+     "creem",
+     "creeu",
+     "creïn"
+    ],
+    "ajudar": [
+     "ajudi",
+     "ajudis",
+     "ajudi",
+     "ajudem",
+     "ajudeu",
+     "ajudin"
+    ],
+    "cuidar": [
+     "cuidi",
+     "cuidis",
+     "cuidi",
+     "cuidem",
+     "cuideu",
+     "cuidin"
+    ],
+    "viure": [
+     "visqui",
+     "visquis",
+     "visqui",
+     "visquem",
+     "visqueu",
+     "visquin"
+    ],
+    "creure": [
+     "cregui",
+     "creguis",
+     "cregui",
+     "creguem",
+     "cregueu",
+     "creguin"
+    ],
+    "aprendre": [
+     "aprengui",
+     "aprenguis",
+     "aprengui",
+     "aprenguem",
+     "aprengueu",
+     "aprenguin"
+    ],
+    "protegir": [
+     "protegeixi",
+     "protegeixis",
+     "protegeixi",
+     "protegim",
+     "protegiu",
+     "protegeixin"
+    ],
+    "preparar": [
+     "prepari",
+     "preparis",
+     "prepari",
+     "preparem",
+     "prepareu",
+     "preparin"
+    ],
+    "cuinar": [
+     "cuini",
+     "cuinis",
+     "cuini",
+     "cuinem",
+     "cuineu",
+     "cuinin"
+    ],
+    "tocar": [
+     "toqui",
+     "toquis",
+     "toqui",
+     "toquem",
+     "toqueu",
+     "toquin"
+    ],
+    "mirar": [
+     "miri",
+     "miris",
+     "miri",
+     "mirem",
+     "mireu",
+     "mirin"
+    ],
+    "nedar": [
+     "nedi",
+     "nedis",
+     "nedi",
+     "nedem",
+     "nedeu",
+     "nedin"
+    ],
+    "pujar": [
+     "pugi",
+     "pugis",
+     "pugi",
+     "pugem",
+     "pugeu",
+     "pugin"
+    ],
+    "anar": [
+     "vagi",
+     "vagis",
+     "vagi",
+     "anem",
+     "aneu",
+     "vagin"
+    ],
+    "escoltar": [
+     "escolti",
+     "escoltis",
+     "escolti",
+     "escoltem",
+     "escolteu",
+     "escoltin"
+    ],
+    "acompanyar": [
+     "acompanyi",
+     "acompanyis",
+     "acompanyi",
+     "acompanyem",
+     "acompanyeu",
+     "acompanyin"
+    ],
+    "respectar": [
+     "respecti",
+     "respectis",
+     "respecti",
+     "respectem",
+     "respecteu",
+     "respectin"
+    ],
+    "agrair": [
+     "agraeixi",
+     "agraeixis",
+     "agraeixi",
+     "agraïm",
+     "agraïu",
+     "agraeixin"
+    ],
+    "confiar": [
+     "confiï",
+     "confiïs",
+     "confiï",
+     "confiem",
+     "confieu",
+     "confiïn"
+    ]
+   },
+   "indexosPersona": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    2
+   ],
+   "disparadors": {
+    "emocions_relacions": [
+     "M'alegra que ",
+     "Em preocupa que ",
+     "Espero que ",
+     "És important que ",
+     "Prefereixo que ",
+     "Vull que ",
+     "És millor que "
+    ],
+    "general": [
+     "És important que ",
+     "Cal que ",
+     "M'agrada que ",
+     "Vull que ",
+     "Espero que ",
+     "És millor que ",
+     "Prefereixo que "
+    ]
+   }
+  },
+  "emocions": {
+   "riure": {
+    "gerundi": "rient"
+   },
+   "somriure": {
+    "gerundi": "somrient"
+   },
+   "feliç": {
+    "f": "feliç",
+    "m": "feliç",
+    "fPlural": "felices",
+    "mPlural": "feliços"
+   },
+   "content": {
+    "f": "contenta",
+    "m": "content",
+    "fPlural": "contentes",
+    "mPlural": "contents"
+   },
+   "trist": {
+    "f": "trista",
+    "m": "trist",
+    "fPlural": "tristes",
+    "mPlural": "trists"
+   },
+   "enfadat": {
+    "f": "enfadada",
+    "m": "enfadat",
+    "fPlural": "enfadades",
+    "mPlural": "enfadats"
+   },
+   "enamorat": {
+    "f": "enamorada",
+    "m": "enamorat",
+    "fPlural": "enamorades",
+    "mPlural": "enamorats"
+   }
+  },
+  "produccio": {
+   "nomsGenere": {
+    "casa": "f",
+    "ciutat": "f",
+    "escola": "f",
+    "oficina": "f",
+    "platja": "f",
+    "família": "f",
+    "feina": "f",
+    "música": "f",
+    "història": "f",
+    "ciència": "f",
+    "llum": "f",
+    "aigua": "f",
+    "porta": "f",
+    "taula": "f",
+    "cadira": "f",
+    "finestra": "f",
+    "muntanya": "f",
+    "illa": "f",
+    "nit": "f",
+    "tarda": "f",
+    "setmana": "f",
+    "idea": "f",
+    "pregunta": "f",
+    "resposta": "f",
+    "paraula": "f",
+    "frase": "f",
+    "relació": "f",
+    "emoció": "f",
+    "llibre": "m",
+    "problema": "m",
+    "tema": "m",
+    "dia": "m",
+    "parc": "m",
+    "mercat": "m",
+    "tren": "m",
+    "cotxe": "m",
+    "carrer": "m",
+    "pont": "m",
+    "mar": "m",
+    "sol": "m",
+    "temps": "m",
+    "treball": "m",
+    "projecte": "m",
+    "equip": "m",
+    "ordinador": "m",
+    "telèfon": "m",
+    "pis": "m",
+    "barri": "m",
+    "país": "m",
+    "idioma": "m",
+    "català": "m"
+   },
+   "accentsConeguts": {
+    "catala": "català",
+    "perque": "perquè",
+    "pero": "però",
+    "dema": "demà",
+    "tambe": "també",
+    "mes": "més",
+    "musica": "música",
+    "historia": "història",
+    "familia": "família",
+    "ciencia": "ciència",
+    "telefon": "telèfon",
+    "pais": "país",
+    "relacio": "relació",
+    "emocio": "emoció",
+    "aixo": "això",
+    "allo": "allò",
+    "que": "què",
+    "on": "on",
+    "com": "com"
+   },
+   "adjectius": {
+    "petit": [
+     "petit",
+     "petita",
+     "petits",
+     "petites"
+    ],
+    "gran": [
+     "gran",
+     "gran",
+     "grans",
+     "grans"
+    ],
+    "nou": [
+     "nou",
+     "nova",
+     "nous",
+     "noves"
+    ],
+    "bo": [
+     "bo",
+     "bona",
+     "bons",
+     "bones"
+    ],
+    "interessant": [
+     "interessant",
+     "interessant",
+     "interessants",
+     "interessants"
+    ],
+    "important": [
+     "important",
+     "important",
+     "importants",
+     "importants"
+    ]
+   },
+   "clitics": {
+    "posicio": "abans del verb conjugat; enclític amb guionet a l'infinitiu",
+    "regles": [
+     {
+      "patro": " (ell|ella) me (dona|diu|mira|ajuda) ",
+      "trobat": "me",
+      "suggeriment": "em",
+      "explicacio": "El pronom feble és «em»: «ell em dona»."
+     },
+     {
+      "patro": " jo te (veig|dic|dono|ajudo) ",
+      "trobat": "te",
+      "suggeriment": "et",
+      "explicacio": "El pronom feble és «et»: «jo et veig»."
+     },
+     {
+      "patro": " nosaltres se (quedem|lleventem|llevem) ",
+      "trobat": "se",
+      "suggeriment": "ens",
+      "explicacio": "Amb nosaltres: «ens quedem»."
+     },
+     {
+      "patro": " (veure|fer|dir|comprar) ho ",
+      "trobat": "infinitiu + ho",
+      "suggeriment": "infinitiu-ho",
+      "explicacio": "El clític s’enganxa amb guionet: «veure-ho»."
+     }
+    ]
+   }
+  }
+ },
+ "foneticaVeu": {
+  "nota": "Preparació només per a la veu si el dispositiu no té veu catalana; mai toca la frase escrita. Substitucions [patró, flags, reemplaç] en ordre.",
+  "connectorsPausa": [
+   "perquè",
+   "però"
+  ],
+  "substitucions": [
+   [
+    "l·l",
+    "gi",
+    "l"
+   ],
+   [
+    "tx",
+    "gi",
+    "ch"
+   ],
+   [
+    "tg",
+    "gi",
+    "ch"
+   ],
+   [
+    "tj",
+    "gi",
+    "ch"
+   ],
+   [
+    "ig\\b",
+    "gi",
+    "ich"
+   ],
+   [
+    "ny",
+    "gi",
+    "ñ"
+   ],
+   [
+    "ll",
+    "gi",
+    "y"
+   ],
+   [
+    "ç",
+    "gi",
+    "s"
+   ],
+   [
+    "\\bex(?=[aeiouàèéíòóú])",
+    "gi",
+    "egs"
+   ],
+   [
+    "ix",
+    "gi",
+    "ch"
+   ],
+   [
+    "x",
+    "gi",
+    "ch"
+   ],
+   [
+    "gu([eéèií])",
+    "gi",
+    "\u0001$1"
+   ],
+   [
+    "g(?=[eéèií])",
+    "gi",
+    "y"
+   ],
+   [
+    "\u0001",
+    "g",
+    "g"
+   ],
+   [
+    "j",
+    "gi",
+    "y"
+   ],
+   [
+    "v",
+    "gi",
+    "b"
+   ],
+   [
+    "z",
+    "gi",
+    "s"
+   ],
+   [
+    "à",
+    "g",
+    "á"
+   ],
+   [
+    "è",
+    "g",
+    "é"
+   ],
+   [
+    "ò",
+    "g",
+    "ó"
+   ],
+   [
+    "À",
+    "g",
+    "Á"
+   ],
+   [
+    "È",
+    "g",
+    "É"
+   ],
+   [
+    "Ò",
+    "g",
+    "Ó"
+   ]
+  ]
+ },
+ "reconeixement": {
+  "parelles": {
+   "al|el": 0.7,
+   "als|els": 0.7,
+   "amb|en": 0.7,
+   "a|la": 0.65,
+   "a|el": 0.6,
+   "del|el": 0.6,
+   "pel|el": 0.6,
+   "i|hi": 0.65,
+   "que|què": 0.8,
+   "se|es": 0.65
+  },
+  "formaFonetica": {
+   "nota": "Substitucions [patró, flags, reemplaç] en ordre, després de treure accents i ç→s.",
+   "substitucions": [
+    [
+     "l·l",
+     "g",
+     "ll"
+    ],
+    [
+     "ny",
+     "g",
+     "ñ"
+    ],
+    [
+     "tg|tj",
+     "g",
+     "ʎ"
+    ],
+    [
+     "ll",
+     "g",
+     "ʎ"
+    ],
+    [
+     "([aeiou])y([aeiou])",
+     "g",
+     "$1ʎ$2"
+    ],
+    [
+     "y",
+     "g",
+     "i"
+    ],
+    [
+     "ʎ",
+     "g",
+     "y"
+    ],
+    [
+     "ig$",
+     "g",
+     "tx"
+    ],
+    [
+     "qu",
+     "g",
+     "k"
+    ],
+    [
+     "gu([ei])",
+     "g",
+     "g$1"
+    ],
+    [
+     "c([ei])",
+     "g",
+     "s$1"
+    ],
+    [
+     "c",
+     "g",
+     "k"
+    ],
+    [
+     "g([ei])",
+     "g",
+     "j$1"
+    ],
+    [
+     "v",
+     "g",
+     "b"
+    ],
+    [
+     "z",
+     "g",
+     "s"
+    ],
+    [
+     "x",
+     "g",
+     "ks"
+    ],
+    [
+     "h",
+     "g",
+     ""
+    ]
+   ]
+  },
+  "accentsPerBloc": {
+   "a1": "ignorats",
+   "a2": "detall",
+   "b1": "error"
+  }
+ },
+ "gloses": {
+  "retirada": {
+   "a1": "sempre",
+   "a2": "toc",
+   "b1": "oculta"
+  },
+  "regla": "La glosa tradueix el sentit, no paraula per paraula; cap exercici es resol només amb la glosa. Sense idioma pont (Parlem) no es mostra res."
+ }
+}

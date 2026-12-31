@@ -1,4 +1,4 @@
-// js/10-metriques-produccio.js - Parlem 1.16 · mòdul 10/10 (ordre de càrrega a index.html)
+// js/10-metriques-produccio.js - Parlem 1.17 · mòdul 10/11 (ordre de càrrega a index.html)
 // Mètriques locals sense servidor, producció lliure corregida per regles i
 // interfície de veu neuronal enchufable. Res surt del dispositiu: les
 // mètriques viuen a localStorage i només surten si l'usuari les exporta.
@@ -204,6 +204,10 @@ function corregirProduccio(frase, nivell) {
   const original = String(frase || '').trim();
   const text = ' ' + original.toLowerCase().replace(/[.!?¡¿,;:"]/g, ' ').replace(/\s+/g, ' ') + ' ';
   const paraules = text.trim().split(/\s+/).filter(Boolean);
+  // Plantilla v1.17: taules lèxiques des del paquet de idioma, fallback idèntic.
+  const nomsGenere = _pv('morfologia.produccio.nomsGenere', _NOMS_GENERE);
+  const accentsConeguts = _pv('morfologia.produccio.accentsConeguts', _ACCENTS_CONEGUTS);
+  const adjectius = _pv('morfologia.produccio.adjectius', _ADJ);
   const err = (tipus, trobat, suggeriment, explicacio) =>
     errors.push({ tipus, trobat, suggeriment, explicacio });
   const te = re => re.test(text);
@@ -237,7 +241,7 @@ function corregirProduccio(frase, nivell) {
   // concordança article + nom i nom + adjectiu
   for (let i = 0; i < paraules.length - 1; i++) {
     const [a, b] = [paraules[i], paraules[i + 1]];
-    const genere = _NOMS_GENERE[b];
+    const genere = nomsGenere[b];
     if (genere) {
       const artM = ['el', 'un', 'aquest', 'aquell'].includes(a);
       const artF = ['la', 'una', 'aquesta', 'aquella'].includes(a);
@@ -246,8 +250,8 @@ function corregirProduccio(frase, nivell) {
           `«${b}» és ${genere === 'f' ? 'femení' : 'masculí'}: l’article hi ha de concordar.`);
       else if (artM || artF) encerts.push(`Article i nom concorden: «${a} ${b}».`);
     }
-    const genereA = _NOMS_GENERE[a];
-    if (genereA) for (const formes of Object.values(_ADJ)) {
+    const genereA = nomsGenere[a];
+    if (genereA) for (const formes of Object.values(adjectius)) {
       const idx = formes.indexOf(b);
       if (idx >= 0) {
         const esperat = formes[genereA === 'f' ? 1 : 0];
@@ -273,21 +277,25 @@ function corregirProduccio(frase, nivell) {
   // accents de paraules conegudes del vocabulari
   for (const p of paraules) {
     const net = p.replace(/^l'|^d'|^m'|^t'|^s'|^n'/, '');
-    if (_ACCENTS_CONEGUTS[net] && _ACCENTS_CONEGUTS[net] !== net && net !== 'que')
-      err('accent', net, _ACCENTS_CONEGUTS[net], `«${_ACCENTS_CONEGUTS[net]}» porta accent escrit.`);
+    if (accentsConeguts[net] && accentsConeguts[net] !== net && net !== 'que')
+      err('accent', net, accentsConeguts[net], `«${accentsConeguts[net]}» porta accent escrit.`);
   }
   // ordre: adjectiu de color/nacionalitat davant del nom
   const colors = ['vermell', 'vermella', 'blau', 'blava', 'verd', 'verda', 'groc', 'groga', 'negre', 'negra', 'blanc', 'blanca'];
   for (let i = 0; i < paraules.length - 1; i++)
-    if (colors.includes(paraules[i]) && _NOMS_GENERE[paraules[i + 1]])
+    if (colors.includes(paraules[i]) && nomsGenere[paraules[i + 1]])
       err('ordre', paraules[i] + ' ' + paraules[i + 1], paraules[i + 1] + ' ' + paraules[i],
         'L’adjectiu de color va darrere del nom: «cotxe vermell».');
   // clítics freqüents
-  const clitics = [
+  const cliticsFallback = [
     [/ (ell|ella) me (dona|diu|mira|ajuda) /, 'me', 'em', 'El pronom feble és «em»: «ell em dona».'],
     [/ jo te (veig|dic|dono|ajudo) /, 'te', 'et', 'El pronom feble és «et»: «jo et veig».'],
     [/ nosaltres se (quedem|lleventem|llevem) /, 'se', 'ens', 'Amb nosaltres: «ens quedem».'],
     [/ (veure|fer|dir|comprar) ho /, 'infinitiu + ho', 'infinitiu-ho', 'El clític s’enganxa amb guionet: «veure-ho».']];
+  const reglesClitics = _pv('morfologia.produccio.clitics.regles', null);
+  const clitics = reglesClitics
+    ? reglesClitics.map(r => [new RegExp(r.patro), r.trobat, r.suggeriment, r.explicacio])
+    : cliticsFallback;
   for (const [re, trobat, sug, exp] of clitics) if (te(re)) err('clític', trobat, sug, exp);
   if (te(/ (em|et|ens|us|li|ho) [a-zà-ÿ]+ /)) encerts.push('Pronom feble ben col·locat davant del verb.');
   // negació

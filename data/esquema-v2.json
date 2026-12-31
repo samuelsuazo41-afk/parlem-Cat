@@ -1,6 +1,6 @@
 {
  "esquema": "parlem-dades-v2",
- "versio": "1.13",
+ "versio": "1.17",
  "campsOpcionals": {
   "glosa_pont": "glosa en idioma pont (buida si no n'hi ha)",
   "lema": "forma de diccionari",
@@ -16,6 +16,8 @@
   "cap camp v2 trenca camps v1",
   "glosa_pont buida = sense andamiaje",
   "la gramàtica declarada a temes ha de generar-se al mini-joc (test)",
-  "vocabulari nou per nivell mesurat en simulació"
+  "vocabulari nou per nivell mesurat en simulació",
+  "glosa_pont amb retirada gradual: A1 sempre, A2 a toc, B1 oculta per defecte (js/11-plantilla.js)",
+  "morfologia i fonètica del idioma a data/paquet_idioma.json (esquema parlem-paquet-idioma-v1)"
  ]
 }

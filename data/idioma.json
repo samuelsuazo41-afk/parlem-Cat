@@ -1,6 +1,6 @@
 {
  "esquema": "parlem-idioma-v2",
- "versio": "1.16",
+ "versio": "1.17",
  "codi": "ca",
  "idiomaPont": null,
  "marca": "Parlem",
@@ -8,7 +8,7 @@
  "localeVeu": "ca-ES",
  "ritmeVeu": 0.87,
  "toVeu": 1.05,
- "cache": "parlem-v1.16",
+ "cache": "parlem-v1.17",
  "prefixClaus": "cat_",
  "testeoLliure": true,
  "progressio": {
@@ -93,7 +93,9 @@
   "js/06-motor-plan.js",
   "js/07-lectura-gramatica-botiga.js",
   "js/08-accessibilitat.js",
-  "js/09-reconeixement-veu.js"
+  "js/09-reconeixement-veu.js",
+  "js/10-metriques-produccio.js",
+  "js/11-plantilla.js"
  ],
  "reconeixementVeu": {
   "api": "SpeechRecognition/webkitSpeechRecognition",
@@ -105,5 +107,14 @@
   "activa": false,
   "proveidor": null,
   "nota": "Interfície enchufable (js/10): registrarVeuNeuronalParlem({sintetitzar(text,opcions)}). Piper Ona/Pau avaluades i no incloses: 63,2/28,1 MB ONNX + runtime, llicència CC BY-SA 3.0 ES. Sense proveïdor, veu del dispositiu ca-ES 0,87."
+ },
+ "paquetIdioma": "data/paquet_idioma.json",
+ "gloses": {
+  "retirada": {
+   "a1": "sempre",
+   "a2": "toc",
+   "b1": "oculta"
+  },
+  "nota": "Sense idioma pont a Parlem: el motor de gloses (js/11) no mostra res. Mostra es→en a data/gloses_exemple_es_en.json."
  }
 }
