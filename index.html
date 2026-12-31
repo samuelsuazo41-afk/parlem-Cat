@@ -20,7 +20,7 @@ header h1{font-size:20px;line-height:1.1}
 .header-stats{display:flex;gap:12px;align-items:center;font-weight:800;font-size:14px}
 #barra-progres{height:6px;background:#333;border-radius:4px;width:80px;overflow:hidden}
 #barra-progres div{height:100%;background:#22c55e}
-.btn{border:none;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;transition:transform .1s,opacity .2s}
+.btn{border:none;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;font-size:14px;transition:transform .1s,opacity .2s}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn-primari{background:#22c55e;color:#000}
@@ -29,7 +29,7 @@ header h1{font-size:20px;line-height:1.1}
 .tab-content{display:none;padding:16px;max-width:1100px;margin:0 auto;width:100%}
 .tab-content.active{display:block}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#1c0e0e;border-top:2px solid #b91c1c;display:flex;justify-content:space-around;padding:8px 0;z-index:100;max-width:1100px;margin:0 auto}
-.nav-item{background:none;border:none;color:#aaa;cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border-radius:10px}
+.nav-item{background:none;border:none;color:#aaa;cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;min-height:48px;min-width:44px;justify-content:center;border-radius:10px}
 .nav-item.active{color:#22c55e;background:rgba(34,197,94,.12)}
 .nav-item span:first-child{font-size:22px}
 .nivells-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -52,7 +52,7 @@ header h1{font-size:20px;line-height:1.1}
 .badge-cosmetic{background:#a855f7;color:#fff}
 .badge-premium{background:#22c55e;color:#000}
 .badge-genial{background:#3b82f6;color:#fff}
-.sub-tab-btn{background:#222;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 14px;cursor:pointer;font-size:13px}
+.sub-tab-btn{background:#222;border:1px solid #333;color:#fff;border-radius:20px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:13px}
 .sub-tab-btn.active{background:#22c55e;color:#000;border-color:#22c55e}
 .vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .vocab-card{background:#222;border:1px solid #333;border-radius:10px;padding:10px;text-align:center}
@@ -97,7 +97,7 @@ header h1{font-size:20px;line-height:1.1}
 #minijoc-instruccio.complet{color:#22c55e}
 #minijoc-feedback{font-size:15px;line-height:1.5;min-height:28px}
 .minijoc-fases{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
-.minijoc-fase{border:1px solid #333;background:#222;color:#aaa;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.minijoc-fase{border:1px solid #333;background:#222;color:#aaa;border-radius:20px;padding:6px 10px;min-height:44px;font-size:12px;font-weight:800;cursor:pointer}
 .minijoc-fase.activa{background:#22c55e;color:#000;border-color:#22c55e}
 .minijoc-fase.feta{background:rgba(34,197,94,.15);color:#22c55e;border-color:#22c55e}
 .minijoc-botons{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
@@ -115,6 +115,7 @@ header h1{font-size:20px;line-height:1.1}
 @media(min-width:900px){.botiga-grid-luxe{grid-template-columns:repeat(3,1fr)}.emoji-grid{grid-template-columns:repeat(8,1fr)}.tab-content{padding:20px 24px}.producte-card{max-width:900px;margin:0 auto 12px}.minijoc-card{padding:28px}}
 @media(min-width:1100px){.emoji-grid{grid-template-columns:repeat(10,1fr)}.nivells-grid{grid-template-columns:repeat(10,1fr)}}
 @media(max-width:480px){#minijoc-frase{font-size:22px}#minijoc-triats{font-size:26px}.minijoc-botons .btn{font-size:13px;padding:10px 8px}.bottom-nav{padding:6px 0}.nav-item{font-size:10px}}
+input,textarea,select{min-height:44px;font-size:16px}
 /* ACCESSIBILITAT: focus visible i text per a lector de pantalla */
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:8px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -124,10 +125,10 @@ header h1{font-size:20px;line-height:1.1}
 <body>
 <div id="benvinguda" role="button" tabindex="0" aria-label="Benvingut a Parlem. Prem per entrar" onclick="tancarBenvinguda()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tancarBenvinguda()}">
 <div class="benv-emoji" aria-hidden="true">🦁</div>
-<h1 class="benv-titol">Benvingut a<br>Parlem</h1>
-<p class="benv-sub">Aprèn català jugant amb emojis.<br>A1 · A2 · B1 · 100 nivells</p>
+<h1 class="benv-titol" data-i18n-html="benvinguda_titol_html">Benvingut a<br>Parlem</h1>
+<p class="benv-sub" data-i18n-html="benvinguda_sub_html">Aprèn català jugant amb emojis.<br>A1 · A2 · B1 · 100 nivells</p>
 <div class="benv-barra"><div></div></div>
-<p class="benv-entrar">Toca per entrar ➡</p>
+<p class="benv-entrar" data-i18n="benvinguda_entrar">Toca per entrar ➡</p>
 </div>
 <header>
 <h1>Parlem</h1>
@@ -138,16 +139,16 @@ header h1{font-size:20px;line-height:1.1}
 <h2 id="intro-titol" style="margin:12px 0;">Benvingut</h2>
 <p id="intro-text" style="color:#aaa;max-width:320px;">Aprèn català</p>
 <div id="intro-dots" style="margin:16px 0;">● ● ● ● ●</div>
-<button id="intro-btn" class="btn btn-primari" style="width:100%;max-width:320px;">Següent</button>
-<button onclick="saltarIntro()" style="background:none;border:none;color:#aaa;margin-top:12px;cursor:pointer;">Saltar</button>
+<button id="intro-btn" class="btn btn-primari" style="width:100%;max-width:320px;" data-i18n="intro_seguent">Següent</button>
+<button onclick="saltarIntro()" style="background:none;border:none;color:#aaa;margin-top:12px;cursor:pointer;" data-i18n="intro_saltar">Saltar</button>
 </div>
 <div id="tab-mapa" role="region" aria-label="Mapa de nivells" class="tab-content active"><div id="mapa-contenidor"></div></div>
-<div id="tab-missio" role="region" aria-label="Missions" class="tab-content"><div id="missio-contenidor"></div></div>
+<div id="tab-missio" role="region" aria-label="Missions" class="tab-content"><div id="missio-contenidor"></div><div id="metriques-contenidor" role="region" aria-label="El teu progrés en aquest dispositiu"></div></div>
 <div id="tab-gremi" role="region" aria-label="Gremi: biblioteca, avatar i mini-joc" class="tab-content">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-<button class="sub-tab-btn" onclick="mostrarSubTab('biblioteca')">📚 Biblioteca</button>
-<button class="sub-tab-btn" onclick="mostrarSubTab('personatges')">👤 Avatar</button>
-<button class="sub-tab-btn" onclick="mostrarSubTab('minijoc')">🎯 Mini-joc</button>
+<button class="sub-tab-btn" onclick="mostrarSubTab('biblioteca')" data-i18n="gremi_biblioteca">📚 Biblioteca</button>
+<button class="sub-tab-btn" onclick="mostrarSubTab('personatges')" data-i18n="gremi_avatar">👤 Avatar</button>
+<button class="sub-tab-btn" onclick="mostrarSubTab('minijoc')" data-i18n="gremi_minijoc">🎯 Mini-joc</button>
 </div>
 <div id="gremi-biblioteca" class="sub-tab-content"></div>
 <div id="gremi-personatges" class="sub-tab-content" style="display:none;"></div>
@@ -157,69 +158,79 @@ header h1{font-size:20px;line-height:1.1}
 <h2 id="minijoc-frase" style="margin:16px 0;line-height:1.4;">Carregant...</h2>
 <div id="minijoc-emojis" class="emoji-grid" style="margin-top:14px;"></div>
 <div id="minijoc-triats" role="status" aria-live="polite" aria-label="Emojis triats" style="font-size:28px;margin:14px 0;min-height:40px;">○ ○ ○</div>
-<p id="minijoc-instruccio" style="color:#aaa;font-size:13px;">👀 Mira, tapa, construeix, escolta i ordena</p>
+<p id="minijoc-instruccio" style="color:#aaa;font-size:13px;" data-i18n="minijoc_instruccio">👀 Mira, tapa, construeix, escolta i ordena</p>
 <div id="minijoc-feedback" role="status" aria-live="polite"></div>
 <div class="minijoc-fases">
-<button class="minijoc-fase" onclick="minijocFase=0;minijocMostrarFaseActual()">1 👀 Veure</button>
-<button class="minijoc-fase" onclick="minijocFase=1;minijocMostrarFaseActual()">2 🕵️ Tapar</button>
-<button class="minijoc-fase" onclick="minijocFase=2;minijocMostrarFaseActual()">3 🧩 Construir</button>
-<button class="minijoc-fase" onclick="minijocFase=3;minijocMostrarFaseActual()">4 🔊 Escoltar</button>
-<button class="minijoc-fase" onclick="minijocFase=4;minijocMostrarFaseActual()">5 🔤 Ordenar</button>
+<button class="minijoc-fase" onclick="minijocFase=0;minijocMostrarFaseActual()" data-i18n="fase1">1 👀 Veure</button>
+<button class="minijoc-fase" onclick="minijocFase=1;minijocMostrarFaseActual()" data-i18n="fase2">2 🕵️ Tapar</button>
+<button class="minijoc-fase" onclick="minijocFase=2;minijocMostrarFaseActual()" data-i18n="fase3">3 🧩 Construir</button>
+<button class="minijoc-fase" onclick="minijocFase=3;minijocMostrarFaseActual()" data-i18n="fase4">4 🔊 Escoltar</button>
+<button class="minijoc-fase" onclick="minijocFase=4;minijocMostrarFaseActual()" data-i18n="fase5">5 🔤 Ordenar</button>
 </div>
 <div class="minijoc-botons">
-<button class="btn btn-sec" id="minijoc-desfer" onclick="desferUltimEmoji()">↩ Desfer</button>
-<button class="btn btn-sec" onclick="parlarFraseMinijoc()">🔊 Escoltar</button>
-<button class="btn btn-sec" onclick="minijocAvancarFase()">⏭ Següent fase</button>
-<button class="btn btn-primari" onclick="minijocFase=0;novaFraseMinijoc()">🔄 Nova frase</button>
+<button class="btn btn-sec" id="minijoc-desfer" onclick="desferUltimEmoji()" data-i18n="btn_desfer">↩ Desfer</button>
+<button class="btn btn-sec" onclick="parlarFraseMinijoc()" data-i18n="btn_escoltar">🔊 Escoltar</button>
+<button class="btn btn-sec" onclick="minijocAvancarFase()" data-i18n="btn_seguent_fase">⏭ Següent fase</button>
+<button class="btn btn-primari" onclick="minijocFase=0;novaFraseMinijoc()" data-i18n="btn_nova_frase">🔄 Nova frase</button>
 </div>
-<p style="color:#666;font-size:12px;margin-top:14px;">Cada frase passa per 5 fases · 5-15 🪙 · Costa 5 ⚡ · Ratxa de 5 = +10 🪙</p>
+<p style="color:#aaa;font-size:12px;margin-top:14px;">Cada frase passa per 5 fases · 5-15 🪙 · Costa 5 ⚡ · Ratxa de 5 = +10 🪙</p>
 </div>
 </div>
 </div>
 <div id="tab-lectura" role="region" aria-label="Lectura, vocabulari i gramàtica" class="tab-content">
 <div style="background:#2a1a00;border:1px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.6;text-align:center;">🔒 <b>Lliçó enlazada</b> · 1ª Lectura <b>GRATIS</b> · A partir de la 2a <b>30 ⚡</b> · Has de completar <b>3/3</b> per desbloquejar la següent: 📚 Lectura + 🃏 Vocab + 📝 Gramàtica<br>Cada dia comences amb <b>100 ⚡</b></div>
 <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-<button class="sub-tab-btn" onclick="mostrarSubTab('lectura')">📚 Lectura</button>
-<button class="sub-tab-btn" onclick="mostrarSubTab('vocab')">🃏 Vocabulari</button>
-<button class="sub-tab-btn" onclick="mostrarSubTab('gramatica')">📝 Gramàtica</button>
+<button class="sub-tab-btn" onclick="mostrarSubTab('lectura')" data-i18n="lectura_tab">📚 Lectura</button>
+<button class="sub-tab-btn" onclick="mostrarSubTab('vocab')" data-i18n="vocab_tab">🃏 Vocabulari</button>
+<button class="sub-tab-btn" onclick="mostrarSubTab('gramatica')" data-i18n="gramatica_tab">📝 Gramàtica</button>
 </div>
 <div id="lectura-texto" class="sub-tab-content"></div>
 <div id="lectura-vocab-inner" class="sub-tab-content" style="display:none;"></div>
 <div id="lectura-gramatica-inner" class="sub-tab-content" style="display:none;"></div>
-<div style="text-align:center;margin-top:16px;"><button class="btn btn-primari" onclick="intentarNovaLectura()">🔄 Nova lectura</button></div>
+<div style="text-align:center;margin-top:16px;"><button class="btn btn-primari" onclick="intentarNovaLectura()" data-i18n="btn_nova_lectura">🔄 Nova lectura</button></div>
 </div>
 <div id="tab-tips" role="region" aria-label="Consells" class="tab-content">
 <div class="tips-wrap"><div class="tips-card">
 <div><span id="tip-nivell" class="tip-badge a1">A1</span></div>
-<h2>💡 Truc del dia</h2>
+<h2 data-i18n="tips_titol">💡 Truc del dia</h2>
 <h3 id="tip-text">Carregant...</h3>
 <div class="tip-exemples"><p id="tip-exemple" class="tip-exemple"></p><p id="tip-exemple2" class="tip-exemple"></p><p id="tip-exemple3" class="tip-exemple"></p></div>
 <p id="tip-lectura"></p>
-<button class="btn btn-primari" onclick="mostrarTipRandom()" style="width:100%;">Següent tip ➡</button>
+<button class="btn btn-primari" onclick="mostrarTipRandom()" style="width:100%;" data-i18n="btn_seguent_tip">Següent tip ➡</button>
 </div></div>
 </div>
 <div id="tab-producte" role="region" aria-label="Producte" class="tab-content">
-<div class="producte-card"><h3>🦁 Parlem - El Producte</h3><p>App educativa de català: ruta A1 → B1 amb mini-joc de 5 fases, lectura, biblioteca d'emojis, missions, tips i botiga. Sense registre, sense anuncis, sense backend. Tot es guarda al dispositiu. Codi + JSON, escalable.</p><p><b>Ordre d’estudi:</b> Lectura → Vocabulari → Gramàtica → Preposicions → Producció. Preposicions i Producció són pràctica general.</p></div>
-<div class="producte-card"><h3>📊 Contingut real</h3><p><b>100 nivells · 100 temes · 25 frases per nivell · 50 lectures · 22 mons · 8 per nivell · 5 mini-jocs · 241 Tips · 65 packs · 726 emojis · 705 conceptes únics · Sense anuncis · Sense registre</b></p><p>726 emojis a la biblioteca, en 36 categories: empresa, diners, tecnologia i agents IA, ciència, cultura i societat.</p></div>
-<div class="producte-card"><h3>🎯 Els 5 Mini-jocs</h3><p>1. 👀 <b>Veure</b> - Mira la frase i aprèn · 2. 🕵️ <b>Tapar</b> - Tria l'emoji que falta · 3. 🧩 <b>Construir</b> - Monta la frase amb emojis · 4. 🔊 <b>Escoltar</b> - Escolta i tria el que has sentit · 5. 🔤 <b>Ordenar</b> - Ordena les paraules per fer la frase</p></div>
-<div class="producte-card"><h3>🛡️ Privadesa</h3><p>Sense compte, sense backend i sense analítica: el progrés, el nom opcional i les fallades es guarden només en aquest dispositiu (localStorage). Esborrar les dades del navegador esborra el progrés. La veu és la del dispositiu; no s'envia àudio a cap servidor.</p></div>
-<div class="producte-card"><h3>🔒 Seguretat i escala</h3><p>Sense registre, sense anuncis, tot al dispositiu. Codi + JSON sense backend. Escalable a altres idiomes i a nous packs.</p></div>
+<div class="producte-card"><h3 data-i18n="producte_titol">🦁 Parlem - El Producte</h3><p>App educativa de català: ruta A1 → B1 amb mini-joc de 5 fases, lectura, biblioteca d'emojis, missions, tips i botiga. Sense registre, sense anuncis, sense backend. Tot es guarda al dispositiu. Codi + JSON, escalable.</p><p><b>Ordre d’estudi:</b> Lectura → Vocabulari → Gramàtica → Preposicions → Producció. Preposicions i Producció són pràctica general.</p></div>
+<div class="producte-card"><h3 data-i18n="producte_contingut_titol">📊 Contingut real</h3><p><b>100 nivells · 100 temes · 25 frases per nivell · 50 lectures · 22 mons · 8 per nivell · 5 mini-jocs · 241 Tips · 65 packs · 726 emojis · 705 conceptes únics · Sense anuncis · Sense registre</b></p><p>726 emojis a la biblioteca, en 36 categories: empresa, diners, tecnologia i agents IA, ciència, cultura i societat.</p></div>
+<div class="producte-card"><h3 data-i18n="producte_minijocs_titol">🎯 Els 5 Mini-jocs</h3><p>1. 👀 <b>Veure</b> - Mira la frase i aprèn · 2. 🕵️ <b>Tapar</b> - Tria l'emoji que falta · 3. 🧩 <b>Construir</b> - Monta la frase amb emojis · 4. 🔊 <b>Escoltar</b> - Escolta i tria el que has sentit · 5. 🔤 <b>Ordenar</b> - Ordena les paraules per fer la frase</p></div>
+<div class="producte-card"><h3 data-i18n="producte_privadesa_titol">🛡️ Privadesa</h3><p>Sense compte, sense backend i sense analítica: el progrés, el nom opcional, les fallades i les mètriques de pràctica es guarden només en aquest dispositiu (localStorage); les mètriques només surten si tu les exportes des de Missions. Esborrar les dades del navegador esborra el progrés. La veu és la del dispositiu; el reconeixement «Digues-la» el processa el navegador/dispositiu i no es guarda àudio.</p></div>
+<div class="producte-card"><h3 data-i18n="producte_seguretat_titol">🔒 Seguretat i escala</h3><p>Sense registre, sense anuncis, tot al dispositiu. Codi + JSON sense backend. Escalable a altres idiomes i a nous packs.</p></div>
 </div>
 <div id="tab-botiga" role="region" aria-label="Botiga" class="tab-content"><div id="botiga-contenidor"></div></div>
 <nav class="bottom-nav" aria-label="Navegació principal">
-<button class="nav-item" aria-label="Mapa" onclick="canviarTab('mapa',event)"><span>🗺️</span>Mapa</button>
-<button class="nav-item" aria-label="Missions" onclick="canviarTab('missio',event)"><span>🎯</span>Missions</button>
-<button class="nav-item" aria-label="Gremi" onclick="canviarTab('gremi',event)"><span>👥</span>Gremi</button>
-<button class="nav-item" aria-label="Lectura" onclick="canviarTab('lectura',event)"><span>📚</span>Lectura</button>
-<button class="nav-item" aria-label="Tips" onclick="canviarTab('tips',event)"><span>💡</span>Tips</button>
-<button class="nav-item" aria-label="Producte" onclick="canviarTab('producte',event)"><span>🏠</span>Producte</button>
-<button class="nav-item" aria-label="Botiga" onclick="canviarTab('botiga',event)"><span>🛒</span>Botiga</button>
+<button class="nav-item" aria-label="Mapa" onclick="canviarTab('mapa',event)"><span>🗺️</span><span data-i18n="nav_mapa">Mapa</span></button>
+<button class="nav-item" aria-label="Missions" onclick="canviarTab('missio',event)"><span>🎯</span><span data-i18n="nav_missions">Missions</span></button>
+<button class="nav-item" aria-label="Gremi" onclick="canviarTab('gremi',event)"><span>👥</span><span data-i18n="nav_gremi">Gremi</span></button>
+<button class="nav-item" aria-label="Lectura" onclick="canviarTab('lectura',event)"><span>📚</span><span data-i18n="nav_lectura">Lectura</span></button>
+<button class="nav-item" aria-label="Tips" onclick="canviarTab('tips',event)"><span>💡</span><span data-i18n="nav_tips">Tips</span></button>
+<button class="nav-item" aria-label="Producte" onclick="canviarTab('producte',event)"><span>🏠</span><span data-i18n="nav_producte">Producte</span></button>
+<button class="nav-item" aria-label="Botiga" onclick="canviarTab('botiga',event)"><span>🛒</span><span data-i18n="nav_botiga">Botiga</span></button>
 </nav>
 <script>
 function tancarBenvinguda(){var b=document.getElementById('benvinguda');if(!b||b.classList.contains('amagada'))return;b.classList.add('amagada');setTimeout(function(){b.style.display='none'},400);}
 window.addEventListener('load',function(){setTimeout(tancarBenvinguda,900);});
 setTimeout(tancarBenvinguda,3000);
 </script>
-<script src="./main.js?v=1.13"></script>
+<script src="./js/01-estat-config.js?v=1.15"></script>
+<script src="./js/02-dades-navegacio.js?v=1.15"></script>
+<script src="./js/03-mapa-missions-biblioteca.js?v=1.15"></script>
+<script src="./js/04-motor-frases.js?v=1.15"></script>
+<script src="./js/05-minijoc-veu.js?v=1.15"></script>
+<script src="./js/06-motor-plan.js?v=1.15"></script>
+<script src="./js/07-lectura-gramatica-botiga.js?v=1.15"></script>
+<script src="./js/08-accessibilitat.js?v=1.15"></script>
+<script src="./js/09-reconeixement-veu.js?v=1.15"></script>
+<script src="./js/10-metriques-produccio.js?v=1.15"></script>
+<script src="./main.js?v=1.15"></script>
 </body>
 </html>
