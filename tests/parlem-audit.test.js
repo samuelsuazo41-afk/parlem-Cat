@@ -1,4 +1,4 @@
-// Parlem 1.10 - auditoria executable sense dependències: node tests/parlem-audit.test.js
+// Parlem 1.11 - auditoria executable sense dependències: node tests/parlem-audit.test.js
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -46,11 +46,11 @@ check('vocabulari de lectures preservat (2.321 elements)', () => {
 
 // 2. Versionat coherent i testeo encès a propòsit
 const index = read('index.html'), main = read('main.js'), sw = read('sw.js');
-check('versionat coherent 1.10 a index/main/sw/manifest', () => {
-  assert.ok(index.includes('main.js?v=1.10'));
-  assert.ok(main.includes("PARLEM_VERSION='1.10'"));
-  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.10'"));
-  assert.strictEqual(manifest.version, '1.10');
+check('versionat coherent 1.11 a index/main/sw/manifest', () => {
+  assert.ok(index.includes('main.js?v=1.11'));
+  assert.ok(main.includes("PARLEM_VERSION='1.11'"));
+  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.11'"));
+  assert.strictEqual(manifest.version, '1.11');
   for (const vell of ['main.js?v=36', 'parlem-v1.9', 'v1.3.1']) {
     assert.ok(!index.includes(vell) && !main.includes(vell) && !sw.includes(vell), vell);
   }
@@ -73,10 +73,11 @@ global.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { sto
 global.addEventListener = () => {};
 global.speechSynthesis = { getVoices: () => [], cancel: () => {}, speak: () => {} };
 global.SpeechSynthesisUtterance = function () {};
-let src = main + `\n;globalThis.__api={plan:_planFraseNivell,set:(t,m,b,c)=>{TEMES_JOC=t.nivells;TEMES_PER_NIVELL={};t.nivells.forEach(x=>TEMES_PER_NIVELL[x.nivell]=x);FRASES_MINIJOC=m.frases;MARCS_COMPATIBLES=m.marcs_compatibles;BIBLIOTECA_PLA=b;CATEGORIES_TOTS=c;}};`;
+let src = main + `\n;globalThis.__api={plan:_planFraseNivell,encerts:encertsNecessarisPerNivell,set:(t,m,b,c)=>{TEMES_JOC=t.nivells;TEMES_PER_NIVELL={};t.nivells.forEach(x=>TEMES_PER_NIVELL[x.nivell]=x);FRASES_MINIJOC=m.frases;MARCS_COMPATIBLES=m.marcs_compatibles;BIBLIOTECA_PLA=b;CATEGORIES_TOTS=c;}};`;
 eval(src);
 __api.set(temes, minijoc, json('data/biblioteca_emoji.json'), json('data/categories_emoji.json'));
 
+const TEXTOS_V111=[];
 check('2.500 frases: 25 úniques per nivell, 0 trencades, sostre 7 emojis', () => {
   let total = 0, diana = 0;
   const dolentes = [/cuid\w* la concentració/i, /invert\w+ en (esport|cinema|música)\b/i, /pilot\w+ un veler/i];
@@ -90,12 +91,41 @@ check('2.500 frases: 25 úniques per nivell, 0 trencades, sostre 7 emojis', () =
       const n = (f.solucio || []).length;
       assert.ok(n >= 3 && n <= 7, `${n} emojis: ${f.text}`);
       if ((f.solucio || []).includes('🎯')) diana++;
-      textos.add(f.text); total++;
+      textos.add(f.text); total++; TEXTOS_V111.push({nivell,text:f.text});
     }
     assert.strictEqual(textos.size, 25, `nivell ${nivell} amb duplicades`);
   }
   assert.strictEqual(total, 2500);
   assert.ok(diana <= 10, `emoji diana de farciment massa freqüent: ${diana}`);
+});
+
+check('gramàtica generada per bloc (v1.11)', () => {
+  const W = w => new RegExp("(?<![a-zà-ÿ'])" + w + "(?![a-zà-ÿ'])", 'i');
+  const marques = {
+    negacio: W('no'), pero: W('però'), si: W('si'), quan: W('quan'),
+    perifrastic: /(?<![a-zà-ÿ'])(vaig|vas|va|vam|vau|van) [a-zà-ÿ]+(ar|er|re|ir)(?![a-zà-ÿ'])/i,
+    perfet: /(?<![a-zà-ÿ'])(he|has|ha|hem|heu|han) (?:[a-zà-ÿ]+(?:at|ut|it)|fet|après)(?![a-zà-ÿ'])/i,
+    imperfet: W('(?:dirigia|pilotava|feia|invertia|estudiava|creava|ajudava|cuidava|vivia|creia|aprenia|protegia|preparava|cuinava|tocava|mirava|nedava|pujava|era)'),
+    condicional: W('(?:dirigiria|pilotaria|faria|invertiria|estudiaria|crearia|ajudaria|cuidaria|viuria|creuria|aprendria|protegiria|prepararia|cuinaria|tocaria|miraria|nedaria|pujaria)'),
+    subjuntiu: /(?<![a-zà-ÿ'])que (?:[a-zà-ÿ]+(?:i|is|em|eu|in)|faci|visqui|cregui|aprengui|tingui|hagi)(?![a-zà-ÿ'])/i,
+    haverDe: /(?<![a-zà-ÿ'])(he|has|ha|hem|heu|han) de [a-zà-ÿ]+(ar|er|re|ir)(?![a-zà-ÿ'])/i
+  };
+  const compta = (re, a, b) => TEXTOS_V111.filter(x => x.nivell >= a && x.nivell <= b && re.test(x.text)).length;
+  assert.ok(compta(marques.negacio, 1, 33) >= 40, 'negació A1');
+  assert.ok(compta(marques.pero, 1, 33) >= 20, 'però A1');
+  for (const k of ['perifrastic', 'perfet', 'imperfet']) assert.ok(compta(marques[k], 34, 66) >= 40, k + ' A2');
+  for (const k of ['pero', 'si', 'quan']) assert.ok(compta(marques[k], 34, 66) >= 20, k + ' A2');
+  assert.ok(compta(marques.condicional, 67, 100) >= 60, 'condicional B1');
+  assert.ok(compta(marques.subjuntiu, 67, 100) >= 40, 'subjuntiu B1');
+  assert.ok(compta(marques.haverDe, 67, 100) >= 20, 'haver de B1');
+});
+check('peaje suau 25→47 i tips B1 reequilibrats', () => {
+  assert.strictEqual(__api.encerts(1), 25);
+  assert.ok(__api.encerts(67) >= 40 && __api.encerts(67) <= 50);
+  assert.ok(__api.encerts(100) >= 40 && __api.encerts(100) <= 50);
+  let total = 0; for (let l = 1; l <= 100; l++) total += __api.encerts(l);
+  assert.ok(total < 4000, 'total peaje ' + total);
+  assert.ok(tips.b1.length >= 70, 'tips B1 ' + tips.b1.length);
 });
 
 console.log(`\n${passed} comprovacions en verd.`);

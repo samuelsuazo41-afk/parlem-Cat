@@ -3,7 +3,7 @@
 App educativa (PWA) per aprendre català construint frases, no traduint-les.
 Ruta A1 → B1 de entrada: 100 nivells i 100 temes, 25 frases per nivell,
 mini-joc de 5 fases (Veure, Tapar, Construir, Escoltar, Ordenar), 50 lectures
-amb vocabulari i gramàtica, 221 tips i biblioteca col·leccionable d'emojis.
+amb vocabulari i gramàtica, 241 tips i biblioteca col·leccionable d'emojis.
 Sense registre, sense anuncis i sense backend: el progrés es guarda al dispositiu.
 
 Nivell honest: A2 sòlid / B1 d'entrada. Ensenya a reconèixer i construir frases;
@@ -43,15 +43,17 @@ node tests/parlem-audit.test.js
 Els tests comproven: JSON vàlids, 100 nivells amb 25 frases simulades amb el
 motor real sense frases trencades ni duplicades dins del nivell, sostre de
 7 emojis, versionat coherent, mode testeo, lectures amb 3 preguntes i
-vocabulari preservat.
+vocabulari preservat, gramàtica generada per bloc
+(negació/però a A1, passats i si/quan a A2, condicional/subjuntiu a B1)
+i peaje d'avanç suau (25→47 encerts).
 
 ## Versionat i cache
 
-Versió única de l'app: **1.10**. Ha de coincidir en tres llocs:
+Versió única de l'app: **1.11**. Ha de coincidir en tres llocs:
 
-1. `index.html`: `main.js?v=1.10`
-2. `main.js`: `PARLEM_VERSION='1.10'`
-3. `sw.js`: `CACHE_NAME='parlem-v1.10'` (i `version` al `manifest.json`)
+1. `index.html`: `main.js?v=1.11`
+2. `main.js`: `PARLEM_VERSION='1.11'`
+3. `sw.js`: `CACHE_NAME='parlem-v1.11'` (i `version` al `manifest.json`)
 
 En cada entrega puja la versió als tres llocs alhora i recarrega dues vegades
 a la PWA instal·lada per veure l'últim. Els sufixos V48/V49/V53 en noms interns

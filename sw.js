@@ -1,8 +1,8 @@
-// sw.js - Parlem 1.10
-// Versió única de l'app: 1.10 (index carrega main.js?v=1.10, main.js declara
-// PARLEM_VERSION='1.10' i la cache és parlem-v1.10). En cada entrega puja els
+// sw.js - Parlem 1.11
+// Versió única de l'app: 1.11 (index carrega main.js?v=1.11, main.js declara
+// PARLEM_VERSION='1.11' i la cache és parlem-v1.11). En cada entrega puja els
 // tres llocs alhora. Instal·lació resilient: un fitxer que falli no tomba la cache.
-const CACHE_NAME = 'parlem-v1.10';
+const CACHE_NAME = 'parlem-v1.11';
 const URLS_TO_CACHE = [
   './',
   './index.html',
