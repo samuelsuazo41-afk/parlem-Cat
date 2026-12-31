@@ -1,6 +1,6 @@
 {
  "esquema": "parlem-idioma-v2",
- "versio": "1.12",
+ "versio": "1.13",
  "codi": "ca",
  "idiomaPont": null,
  "marca": "Parlem",
@@ -8,7 +8,7 @@
  "localeVeu": "ca-ES",
  "ritmeVeu": 0.87,
  "toVeu": 1.05,
- "cache": "parlem-v1.12",
+ "cache": "parlem-v1.13",
  "prefixClaus": "cat_",
  "testeoLliure": true,
  "progressio": {
@@ -67,7 +67,8 @@
   "muntanya",
   "animals",
   "planeta",
-  "direccions_hores"
+  "direccions_hores",
+  "emocions_relacions"
  ],
  "supervivencia": {
   "mon": "direccions_hores",

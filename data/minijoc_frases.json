@@ -20315,6 +20315,320 @@
      "nota_fonetica": null
     }
    ]
+  },
+  {
+   "tema": "emocions_relacions",
+   "verb": "escoltar",
+   "objectes_compatibles": [
+    "la parella",
+    "un amic",
+    "una amiga",
+    "la família",
+    "els veïns",
+    "una companya",
+    "un company",
+    "la professora",
+    "la mare",
+    "el pare",
+    "una opinió diferent",
+    "les preocupacions"
+   ],
+   "motius": [
+    "vull entendre millor",
+    "m'agrada la confiança",
+    "vull cuidar la relació",
+    "m'agrada parlar amb calma",
+    "vull respectar l'altra persona"
+   ],
+   "glosa_pont": "",
+   "contrast_pont": null,
+   "disparador": null,
+   "nota_fonetica": null,
+   "objectes_v2_mostra": [
+    {
+     "text": "la parella",
+     "lema": "meva",
+     "article": "la",
+     "genere": "f",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "un amic",
+     "lema": "amic",
+     "article": "un",
+     "genere": "m",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "una amiga",
+     "lema": "amiga",
+     "article": "una",
+     "genere": "f",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    }
+   ]
+  },
+  {
+   "tema": "emocions_relacions",
+   "verb": "acompanyar",
+   "objectes_compatibles": [
+    "la mare",
+    "el pare",
+    "una amiga",
+    "un amic",
+    "la família",
+    "els veïns",
+    "la parella",
+    "una companya nova",
+    "la germana",
+    "el germà",
+    "una veïna",
+    "un veí"
+   ],
+   "motius": [
+    "vull estar a prop",
+    "m'agrada ajudar",
+    "vull compartir el moment",
+    "m'agrada la companyia",
+    "vull donar suport"
+   ],
+   "glosa_pont": "",
+   "contrast_pont": null,
+   "disparador": null,
+   "nota_fonetica": null,
+   "objectes_v2_mostra": [
+    {
+     "text": "la mare",
+     "lema": "mare",
+     "article": "la",
+     "genere": "f",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "el pare",
+     "lema": "pare",
+     "article": "el",
+     "genere": "m",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "una amiga",
+     "lema": "amiga",
+     "article": "una",
+     "genere": "f",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    }
+   ]
+  },
+  {
+   "tema": "emocions_relacions",
+   "verb": "respectar",
+   "objectes_compatibles": [
+    "els límits",
+    "l'espai personal",
+    "el temps dels altres",
+    "les decisions",
+    "la privadesa",
+    "el silenci",
+    "les opinions",
+    "el ritme de cadascú",
+    "la paraula donada",
+    "els acords"
+   ],
+   "motius": [
+    "vull conviure millor",
+    "m'agrada la confiança",
+    "vull cuidar la relació",
+    "m'agrada parlar amb calma",
+    "vull ser just"
+   ],
+   "glosa_pont": "",
+   "contrast_pont": null,
+   "disparador": null,
+   "nota_fonetica": null,
+   "objectes_v2_mostra": [
+    {
+     "text": "els límits",
+     "lema": "límits",
+     "article": "els",
+     "genere": "m",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "l'espai personal",
+     "lema": "espai",
+     "article": null,
+     "genere": null,
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "el temps dels altres",
+     "lema": "temps",
+     "article": "el",
+     "genere": "m",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    }
+   ]
+  },
+  {
+   "tema": "emocions_relacions",
+   "verb": "agrair",
+   "objectes_compatibles": [
+    "l'ajuda",
+    "el suport",
+    "la paciència",
+    "el temps compartit",
+    "un consell",
+    "la confiança",
+    "l'escolta",
+    "una segona oportunitat",
+    "la sinceritat",
+    "l'acompanyament"
+   ],
+   "motius": [
+    "vull valorar la gent",
+    "m'agrada la sinceritat",
+    "vull cuidar la relació",
+    "m'agrada compartir",
+    "vull ser agraït"
+   ],
+   "glosa_pont": "",
+   "contrast_pont": null,
+   "disparador": null,
+   "nota_fonetica": null,
+   "objectes_v2_mostra": [
+    {
+     "text": "l'ajuda",
+     "lema": "ajuda",
+     "article": null,
+     "genere": null,
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "el suport",
+     "lema": "suport",
+     "article": "el",
+     "genere": "m",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "la paciència",
+     "lema": "paciència",
+     "article": "la",
+     "genere": "f",
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    }
+   ]
+  },
+  {
+   "tema": "emocions_relacions",
+   "verb": "confiar",
+   "objectes_compatibles": [
+    "en la família",
+    "en una amiga",
+    "en un amic",
+    "en la parella",
+    "en l'equip",
+    "en la professora",
+    "en el procés",
+    "en la intuïció",
+    "en els acords",
+    "en la paraula donada"
+   ],
+   "motius": [
+    "vull viure amb calma",
+    "m'agrada la confiança",
+    "vull cuidar la relació",
+    "m'agrada ser sincer",
+    "vull avançar sense por"
+   ],
+   "glosa_pont": "",
+   "contrast_pont": null,
+   "disparador": null,
+   "nota_fonetica": null,
+   "objectes_v2_mostra": [
+    {
+     "text": "en la família",
+     "lema": "la",
+     "article": null,
+     "genere": null,
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "en una amiga",
+     "lema": "una",
+     "article": null,
+     "genere": null,
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    },
+    {
+     "text": "en un amic",
+     "lema": "un",
+     "article": null,
+     "genere": null,
+     "plural": null,
+     "glosa_pont": "",
+     "clitics": [],
+     "posicio_clitics": null,
+     "nota_fonetica": null
+    }
+   ]
   }
  ],
  "regla_marcs": "marc gramatical + categories compatibles; mai combinació lliure",

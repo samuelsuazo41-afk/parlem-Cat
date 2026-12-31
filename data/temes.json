@@ -341,7 +341,7 @@
     "direccions_hores",
     "salut",
     "etica_ia",
-    "gastronomia",
+    "emocions_relacions",
     "musica",
     "ciutat",
     "empresa"
@@ -492,7 +492,7 @@
     "diners",
     "educacio",
     "mar",
-    "viatge",
+    "emocions_relacions",
     "tecnologia_ia"
    ],
    "evolucio": "present + negació/però + perquè",
@@ -588,7 +588,7 @@
     "diners",
     "direccions_hores",
     "ciencia",
-    "viatge",
+    "emocions_relacions",
     "planeta",
     "mar",
     "cinema",
@@ -745,7 +745,7 @@
     "benestar",
     "musica",
     "cultura",
-    "tecnologia_ia",
+    "emocions_relacions",
     "salut"
    ],
    "evolucio": "present + negació/però + perquè",
@@ -901,7 +901,7 @@
    "mons": [
     "animals",
     "diners",
-    "ciutat",
+    "emocions_relacions",
     "direccions_hores",
     "viatge",
     "gastronomia",
@@ -1048,7 +1048,7 @@
     "benestar",
     "educacio",
     "direccions_hores",
-    "salut",
+    "emocions_relacions",
     "ciencia",
     "muntanya",
     "gastronomia",
@@ -1141,7 +1141,7 @@
    ],
    "lectura_relacionada": null,
    "mons": [
-    "planeta",
+    "emocions_relacions",
     "cinema",
     "gastronomia",
     "direccions_hores",
@@ -1303,7 +1303,7 @@
     "mar",
     "tecnologia_ia",
     "societat",
-    "etica_ia",
+    "emocions_relacions",
     "salut"
    ],
    "evolucio": "present + negació/però + perquè",
@@ -1447,7 +1447,7 @@
     "cinema",
     "ciutat",
     "planeta",
-    "muntanya",
+    "emocions_relacions",
     "educacio",
     "direccions_hores",
     "mar",
@@ -1596,7 +1596,7 @@
     "viatge",
     "esport",
     "educacio",
-    "societat",
+    "emocions_relacions",
     "cultura"
    ],
    "evolucio": "present + negació/però + perquè",
@@ -1697,7 +1697,7 @@
     "societat",
     "ciutat",
     "planeta",
-    "mar",
+    "emocions_relacions",
     "empresa",
     "etica_ia"
    ],
@@ -1866,7 +1866,7 @@
    ],
    "lectura_relacionada": null,
    "mons": [
-    "gastronomia",
+    "emocions_relacions",
     "direccions_hores",
     "diners",
     "educacio",
@@ -1923,7 +1923,7 @@
     "muntanya",
     "animals",
     "tecnologia_ia",
-    "musica",
+    "emocions_relacions",
     "cinema",
     "empresa",
     "ciencia",
@@ -2073,7 +2073,7 @@
     "ciencia",
     "muntanya",
     "gastronomia",
-    "diners",
+    "emocions_relacions",
     "esport"
    ],
    "evolucio": "passat perifràstic/perfet/imperfet + si/però/quan",
@@ -2216,7 +2216,7 @@
    "mons": [
     "educacio",
     "animals",
-    "etica_ia",
+    "emocions_relacions",
     "ciencia",
     "salut",
     "societat",
@@ -2369,7 +2369,7 @@
     "planeta",
     "etica_ia",
     "animals",
-    "cinema",
+    "emocions_relacions",
     "muntanya",
     "societat"
    ],
@@ -2523,7 +2523,7 @@
     "tecnologia_ia",
     "societat",
     "viatge",
-    "educacio"
+    "emocions_relacions"
    ],
    "evolucio": "passat perifràstic/perfet/imperfet + si/però/quan",
    "glosa_pont": "",
@@ -2674,7 +2674,7 @@
     "animals",
     "societat",
     "planeta",
-    "cultura",
+    "emocions_relacions",
     "gastronomia"
    ],
    "evolucio": "passat perifràstic/perfet/imperfet + si/però/quan",
@@ -2775,7 +2775,7 @@
     "etica_ia",
     "mar",
     "cinema",
-    "ciutat",
+    "emocions_relacions",
     "tecnologia_ia",
     "animals",
     "cultura"
@@ -2925,7 +2925,7 @@
    "mons": [
     "viatge",
     "diners",
-    "ciencia",
+    "emocions_relacions",
     "societat",
     "benestar",
     "salut",
@@ -3073,7 +3073,7 @@
     "salut",
     "planeta",
     "educacio",
-    "tecnologia_ia",
+    "emocions_relacions",
     "cinema",
     "diners",
     "cultura",
@@ -3223,7 +3223,7 @@
     "ciencia",
     "benestar",
     "viatge",
-    "empresa",
+    "emocions_relacions",
     "educacio"
    ],
    "evolucio": "passat perifràstic/perfet/imperfet + si/però/quan",
@@ -3372,7 +3372,7 @@
     "musica",
     "salut",
     "ciutat",
-    "viatge",
+    "emocions_relacions",
     "cultura",
     "ciencia",
     "etica_ia"
@@ -3541,7 +3541,7 @@
    "mons": [
     "salut",
     "direccions_hores",
-    "benestar",
+    "emocions_relacions",
     "empresa",
     "ciencia",
     "mar",
@@ -3590,7 +3590,7 @@
    "mons": [
     "diners",
     "educacio",
-    "animals",
+    "emocions_relacions",
     "musica",
     "muntanya",
     "planeta",
@@ -3741,7 +3741,7 @@
    "lectura_relacionada": null,
    "mons": [
     "mar",
-    "salut",
+    "emocions_relacions",
     "educacio",
     "tecnologia_ia",
     "esport",
@@ -3895,7 +3895,7 @@
     "cinema",
     "musica",
     "viatge",
-    "societat",
+    "emocions_relacions",
     "cultura",
     "salut",
     "esport",
@@ -4051,7 +4051,7 @@
    "mons": [
     "etica_ia",
     "muntanya",
-    "planeta",
+    "emocions_relacions",
     "educacio",
     "cultura",
     "ciencia",
@@ -4206,7 +4206,7 @@
     "gramatica": "Imperatiu - Escolta, llegeix, diu"
    },
    "mons": [
-    "gastronomia",
+    "emocions_relacions",
     "viatge",
     "esport",
     "salut",
@@ -4365,7 +4365,7 @@
    "mons": [
     "ciencia",
     "gastronomia",
-    "etica_ia",
+    "emocions_relacions",
     "salut",
     "educacio",
     "esport",
@@ -4528,7 +4528,7 @@
     "viatge",
     "benestar",
     "cinema",
-    "muntanya",
+    "emocions_relacions",
     "empresa",
     "societat",
     "diners",
@@ -4681,7 +4681,7 @@
    ],
    "lectura_relacionada": null,
    "mons": [
-    "cultura",
+    "emocions_relacions",
     "muntanya",
     "ciutat",
     "viatge",
@@ -4840,7 +4840,7 @@
     "ciencia",
     "ciutat",
     "tecnologia_ia",
-    "mar"
+    "emocions_relacions"
    ],
    "evolucio": "condicional + subjuntiu d'entrada + si/quan/però",
    "glosa_pont": "",
@@ -4996,7 +4996,7 @@
     "tecnologia_ia",
     "mar",
     "muntanya",
-    "musica",
+    "emocions_relacions",
     "planeta"
    ],
    "evolucio": "condicional + subjuntiu d'entrada + si/quan/però",
@@ -5156,7 +5156,7 @@
     "diners",
     "viatge",
     "muntanya",
-    "empresa",
+    "emocions_relacions",
     "mar"
    ],
    "evolucio": "condicional + subjuntiu d'entrada + si/quan/però",
@@ -5327,7 +5327,7 @@
     "tecnologia_ia",
     "etica_ia",
     "cultura",
-    "cinema",
+    "emocions_relacions",
     "musica",
     "viatge",
     "muntanya",

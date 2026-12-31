@@ -1,6 +1,6 @@
 {
  "esquema": "parlem-dades-v2",
- "versio": "1.12",
+ "versio": "1.13",
  "campsOpcionals": {
   "glosa_pont": "glosa en idioma pont (buida si no n'hi ha)",
   "lema": "forma de diccionari",

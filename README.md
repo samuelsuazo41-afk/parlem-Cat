@@ -2,7 +2,8 @@
 
 App educativa (PWA) per aprendre català construint frases, no traduint-les.
 Ruta A1 → B1 de entrada: 100 nivells i 100 temes, 25 frases per nivell,
-mini-joc de 5 fases (Veure, Tapar, Construir, Escoltar, Ordenar), 50 lectures
+mini-joc de 5 fases (Veure, Tapar, Construir, Escoltar, Ordenar), 22 mons
+que roten 8 per nivell (el 22, Emocions i relacions), 50 lectures
 amb vocabulari i gramàtica, 241 tips i biblioteca col·leccionable d'emojis.
 Sense registre, sense anuncis i sense backend: el progrés es guarda al dispositiu.
 
@@ -55,12 +56,12 @@ i peaje d'avanç suau (25→47 encerts).
 
 ## Versionat i cache
 
-Versió única de l'app: **1.12** (font: `data/idioma.json`). Ha de coincidir en:
+Versió única de l'app: **1.13** (font: `data/idioma.json`). Ha de coincidir en:
 
-1. `index.html`: `main.js?v=1.12`
-2. `main.js`: `PARLEM_VERSION='1.12'`
-3. `sw.js`: `CACHE_NAME='parlem-v1.12'` (i `version` al `manifest.json`,
-   `package.json` 1.12.0 i `versio` a `data/idioma.json`; els tests fallen si divergeixen)
+1. `index.html`: `main.js?v=1.13`
+2. `main.js`: `PARLEM_VERSION='1.13'`
+3. `sw.js`: `CACHE_NAME='parlem-v1.13'` (i `version` al `manifest.json`,
+   `package.json` 1.13.0 i `versio` a `data/idioma.json`; els tests fallen si divergeixen)
 
 En cada entrega puja la versió als tres llocs alhora i recarrega dues vegades
 a la PWA instal·lada per veure l'últim. Els sufixos V48/V49/V53 en noms interns
@@ -84,7 +85,7 @@ Copyright del propietari, tots els drets reservats (veure `LICENSE`).
 Que el codi sigui visible no dona permís per copiar-lo, vendre'l ni fer-ne
 versions. Per a llicència o compra, contacta amb el propietari.
 
-## Plantilla per a altres idiomes (v1.12)
+## Plantilla per a altres idiomes (v1.13)
 
 - Configuració per idioma a `data/idioma.json`; `main.js` la llegeix en
   arrencar amb valors per defecte equivalents si falla la càrrega (offline).

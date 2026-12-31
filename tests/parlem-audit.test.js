@@ -1,4 +1,4 @@
-// Parlem 1.12 - auditoria executable sense dependències: node tests/parlem-audit.test.js
+// Parlem 1.13 - auditoria executable sense dependències: node tests/parlem-audit.test.js
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -47,11 +47,11 @@ check('vocabulari de lectures preservat (2.321 elements)', () => {
 
 // 2. Versionat coherent i testeo encès a propòsit
 const index = read('index.html'), main = read('main.js'), sw = read('sw.js');
-check('versionat coherent 1.12 a index/main/sw/manifest', () => {
-  assert.ok(index.includes('main.js?v=1.12'));
-  assert.ok(main.includes("PARLEM_VERSION='1.12'"));
-  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.12'"));
-  assert.strictEqual(manifest.version, '1.12');
+check('versionat coherent 1.13 a index/main/sw/manifest', () => {
+  assert.ok(index.includes('main.js?v=1.13'));
+  assert.ok(main.includes("PARLEM_VERSION='1.13'"));
+  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.13'"));
+  assert.strictEqual(manifest.version, '1.13');
   for (const vell of ['main.js?v=36', 'parlem-v1.9', 'v1.3.1']) {
     assert.ok(!index.includes(vell) && !main.includes(vell) && !sw.includes(vell), vell);
   }
@@ -100,14 +100,14 @@ check('2.500 frases: 25 úniques per nivell, 0 trencades, sostre 7 emojis', () =
   assert.ok(diana <= 10, `emoji diana de farciment massa freqüent: ${diana}`);
 });
 
-check('gramàtica generada per bloc (v1.12)', () => {
+check('gramàtica generada per bloc (v1.13)', () => {
   const W = w => new RegExp("(?<![a-zà-ÿ'])" + w + "(?![a-zà-ÿ'])", 'i');
   const marques = {
     negacio: W('no'), pero: W('però'), si: W('si'), quan: W('quan'),
     perifrastic: /(?<![a-zà-ÿ'])(vaig|vas|va|vam|vau|van) [a-zà-ÿ]+(ar|er|re|ir)(?![a-zà-ÿ'])/i,
     perfet: /(?<![a-zà-ÿ'])(he|has|ha|hem|heu|han) (?:[a-zà-ÿ]+(?:at|ut|it)|fet|après)(?![a-zà-ÿ'])/i,
     imperfet: W('(?:dirigia|pilotava|feia|invertia|estudiava|creava|ajudava|cuidava|vivia|creia|aprenia|protegia|preparava|cuinava|tocava|mirava|nedava|pujava|era)'),
-    condicional: W('(?:dirigiria|pilotaria|faria|invertiria|estudiaria|crearia|ajudaria|cuidaria|viuria|creuria|aprendria|protegiria|prepararia|cuinaria|tocaria|miraria|nedaria|pujaria)'),
+    condicional: W('(?:dirigiria|pilotaria|faria|invertiria|estudiaria|crearia|ajudaria|cuidaria|viuria|creuria|aprendria|protegiria|prepararia|cuinaria|tocaria|miraria|nedaria|pujaria|escoltaria|acompanyaria|respectaria|agrairia|confiaria)'),
     subjuntiu: /(?<![a-zà-ÿ'])que (?:jo |tu |ell |ella |nosaltres |vosaltres |ells |vostè )?(?:[a-zà-ÿ]+(?:i|is|em|eu|in)|faci|visqui|cregui|aprengui|tingui|hagi)(?![a-zà-ÿ'])/i,
     haverDe: /(?<![a-zà-ÿ'])(he|has|ha|hem|heu|han) de [a-zà-ÿ]+(ar|er|re|ir)(?![a-zà-ÿ'])/i
   };
@@ -135,7 +135,7 @@ check('configuració per idioma coherent (plantilla v2)', () => {
   assert.strictEqual(idioma.localeVeu, 'ca-ES');
   assert.strictEqual(idioma.ritmeVeu, 0.87);
   assert.strictEqual(idioma.testeoLliure, true);
-  assert.strictEqual(idioma.cache, 'parlem-v1.12');
+  assert.strictEqual(idioma.cache, 'parlem-v1.13');
   assert.strictEqual(idioma.progressio.peaje.total, 3600);
   assert.deepStrictEqual(idioma.progressio.repasFalladesIntervals, [1,3,7]);
   assert.ok(main.includes('aplicarConfigIdioma') && main.includes("data/idioma.json"));
@@ -155,7 +155,7 @@ check('esquema de dades v2 validable', () => {
   const bib = json('data/biblioteca_emoji.json');
   assert.ok(bib.every(e => 'glosa_pont' in e && 'genere' in e));
 });
-check('varietat v1.12: sense ranura fixa ni motiu positiu en negació', () => {
+check('varietat v1.13: sense ranura fixa ni motiu positiu en negació', () => {
   const textos = TEXTOS_V111.map(x => x.text);
   const comptaText = s => textos.filter(t => t.includes(s)).length;
   assert.ok(comptaText('però amb un somriure') <= 15, 'somriure ' + comptaText('però amb un somriure'));
@@ -169,8 +169,30 @@ check('varietat v1.12: sense ranura fixa ni motiu positiu en negació', () => {
 });
 check('font única: package.json i versions alineades', () => {
   const pkg = json('package.json');
-  assert.strictEqual(pkg.version, '1.12.0');
-  assert.strictEqual(idioma.versio, '1.12');
+  assert.strictEqual(pkg.version, '1.13.0');
+  assert.strictEqual(idioma.versio, '1.13');
+});
+
+check('món 22 Emocions i relacions: rotació 8 de 22 i supervivència intacta', () => {
+  assert.strictEqual(idioma.mons.length, 22);
+  assert.ok(idioma.mons.includes('emocions_relacions'));
+  const freq = {};
+  for (const n of temes.nivells) {
+    assert.strictEqual(n.mons.length, 8, 'nivell ' + n.nivell);
+    assert.strictEqual(new Set(n.mons).size, 8, 'nivell ' + n.nivell);
+    for (const m of n.mons) freq[m] = (freq[m] || 0) + 1;
+  }
+  assert.strictEqual(Object.keys(freq).length, 22);
+  for (const [m, c] of Object.entries(freq)) assert.ok(c >= 34 && c <= 38, m + ' ' + c);
+  assert.strictEqual(freq.emocions_relacions, 36);
+  assert.strictEqual(freq.direccions_hores, 37);
+  const sup = temes.nivells.filter(n => n.mons.includes('direccions_hores')).map(n => n.nivell);
+  assert.deepStrictEqual(sup, [...Array.from({length:31},(_,i)=>i+3),36,42,48,54,60,66]);
+  const marcsEmo = minijoc.marcs_compatibles.filter(m => m.tema === 'emocions_relacions');
+  assert.ok(marcsEmo.length >= 4, 'marcs emocions ' + marcsEmo.length);
+  for (const m of marcsEmo) assert.ok(m.objectes_compatibles.length >= 10 && m.motius.length >= 4, m.verb);
+  const frasesEmo = TEXTOS_V111.filter(x => /escolt|acompany|respect|agra|confi/.test(x.text));
+  assert.ok(frasesEmo.length >= 80, 'frases emocions ' + frasesEmo.length);
 });
 
 console.log(`\n${passed} comprovacions en verd.`);
