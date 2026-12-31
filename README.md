@@ -62,12 +62,12 @@ i peaje d'avanç suau (25→47 encerts).
 
 ## Versionat i cache
 
-Versió única de l'app: **1.15** (font: `data/idioma.json`). Ha de coincidir en:
+Versió única de l'app: **1.16** (font: `data/idioma.json`). Ha de coincidir en:
 
-1. `index.html`: `main.js?v=1.15`
-2. `main.js`: `PARLEM_VERSION='1.15'`
-3. `sw.js`: `CACHE_NAME='parlem-v1.15'` (i `version` al `manifest.json`,
-   `package.json` 1.15.0 i `versio` a `data/idioma.json`; els tests fallen si divergeixen)
+1. `index.html`: `main.js?v=1.16`
+2. `main.js`: `PARLEM_VERSION='1.16'`
+3. `sw.js`: `CACHE_NAME='parlem-v1.16'` (i `version` al `manifest.json`,
+   `package.json` 1.16.0 i `versio` a `data/idioma.json`; els tests fallen si divergeixen)
 
 En cada entrega puja la versió als tres llocs alhora i recarrega dues vegades
 a la PWA instal·lada per veure l'últim. Els sufixos V48/V49/V53 en noms interns
@@ -85,8 +85,11 @@ Escoltar usa la veu del dispositiu forçada a català (`ca-ES`), ritme 0,87 i
 to 1,05, amb preparació fonètica només per a la veu si el dispositiu no té
 veu catalana. No és veu neuronal. «Digues-la» (fase Escoltar i Producció)
 usa el reconeixement de veu del navegador (`SpeechRecognition`/
-`webkitSpeechRecognition`, ca-ES) sense servidor ni comptes: transcriu,
-compara paraula a paraula amb tolerància segons nivell i no guarda àudio.
+`webkitSpeechRecognition`, ca-ES) sense servidor ni comptes: demana fins a
+5 alternatives, puntua la que millor encaixa amb la frase i compara amb
+tolerància fonètica catalana (al/el, amb/en, b/v, g/j suaus, ll/y, ç/s,
+h muda i paraules llargues deformades o partides pel reconeixedor), amb
+crèdit parcial «s'hi assembla» en lloc d'error sencer. No guarda àudio.
 Si el dispositiu no el suporta, avisa i es segueix com fins ara.
 
 ## Llicència
@@ -94,6 +97,22 @@ Si el dispositiu no el suporta, avisa i es segueix com fins ara.
 Copyright del propietari, tots els drets reservats (veure `LICENSE`).
 Que el codi sigui visible no dona permís per copiar-lo, vendre'l ni fer-ne
 versions. Per a llicència o compra, contacta amb el propietari.
+
+## Novetats v1.16: reconeixement de veu
+
+- **Alternatives**: «Digues-la» demana `maxAlternatives=5` i tria la
+  transcripció que millor encaixa amb la frase objectiu; la triada és la
+  que es mostra com a «S'ha entès» i la que registra mètriques, una sola
+  vegada.
+- **Tolerància fonètica**: parelles curtes confoses pel reconeixedor
+  (al/el, amb/en, a/la), b/v, g/j suaus, ll/y, ç/s, h muda, accents segons
+  bloc i similitud fonètica en paraules llargues, incloses les partides en
+  2-3 trossos, compten com a ⚠️ «s'hi assembla» amb crèdit parcial
+  ponderat a la puntuació /100. Una paraula totalment diferent segueix
+  sent ❌.
+- Cas real de prova: «Al parc fas exercici» entès com «el parc fas és el
+  sexy» passa de 50/100 a 77/100 (al/el parcial i «exercici» reconeguda
+  com a semblant a «és el sexy», sense donar-la per bona del tot).
 
 ## Novetats v1.15 sense estudi
 
@@ -116,7 +135,7 @@ versions. Per a llicència o compra, contacta amb el propietari.
   (config a `data/idioma.json` → `veuNeuronal`); sense proveïdor o si falla,
   cau a la veu del dispositiu ca-ES 0,87 com fins ara.
 
-## Plantilla per a altres idiomes (v1.15)
+## Plantilla per a altres idiomes (v1.16)
 
 - Configuració per idioma a `data/idioma.json`; `main.js` la llegeix en
   arrencar amb valors per defecte equivalents si falla la càrrega (offline).

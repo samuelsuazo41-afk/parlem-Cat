@@ -1,4 +1,4 @@
-// js/02-dades-navegacio.js - Parlem 1.15 · mòdul 2/10 (ordre de càrrega a index.html)
+// js/02-dades-navegacio.js - Parlem 1.16 · mòdul 2/10 (ordre de càrrega a index.html)
 let minijocInicialitzat=false,totsElsTips=[],tipsUsats=[],slideActual=0;
 const INTRO_SLIDES=[{emoji:"🦁",titol:"Benvingut a Parlem",text:"Aprèn català en 5 minuts al dia."},{emoji:"⛷️",titol:"Vocabulari visual",text:"Toca emojis i aprèn paraules."},{emoji:"📝",titol:"Gramàtica fàcil",text:"Explicacions curtes amb exemples."},{emoji:"📚",titol:"Lectures adaptades",text:"Textos al teu nivell A1, A2 o B1."},{emoji:"🚀",titol:"A jugar!",text:"Prem Saltar per començar"}];
 let gramaticaMode='contextual',gramaticaTemaSeleccionat=null,MAPA_DET={},lecturaCorrectes=0,lecturaTotalPreguntes=0,lecturaBonusDonat=false,gramaticaCorrectes=0,gramaticaTotalQuiz=0,gramaticaBonusDonat=false,gramaticaPremiats=new Set(),filtreBiblioteca='';let filtreBotiga='tot';

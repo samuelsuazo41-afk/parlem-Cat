@@ -1,4 +1,4 @@
-// js/10-metriques-produccio.js - Parlem 1.15 · mòdul 10/10 (ordre de càrrega a index.html)
+// js/10-metriques-produccio.js - Parlem 1.16 · mòdul 10/10 (ordre de càrrega a index.html)
 // Mètriques locals sense servidor, producció lliure corregida per regles i
 // interfície de veu neuronal enchufable. Res surt del dispositiu: les
 // mètriques viuen a localStorage i només surten si l'usuari les exporta.

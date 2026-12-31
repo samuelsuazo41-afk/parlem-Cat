@@ -89,6 +89,7 @@
  "parla_error": "🎙️ No s'ha pogut escoltar. Torna-ho a provar o segueix com fins ara.",
  "parla_resultat": "🎙️ Pronunciació: {puntuacio}/100",
  "parla_entès": "S'ha entès: «{text}»",
+ "parla_assembla": "⚠️ S'hi assembla: crèdit parcial, no és un error sencer.",
  "parla_resum_molt_be": "✅ Molt bé! S'ha entès gairebé tot.",
  "parla_resum_be": "👍 Bé! Revisa les paraules marcades.",
  "parla_resum_gairebe": "💪 Gairebé. Escolta la frase i torna-ho a provar.",

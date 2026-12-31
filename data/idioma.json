@@ -1,6 +1,6 @@
 {
  "esquema": "parlem-idioma-v2",
- "versio": "1.15",
+ "versio": "1.16",
  "codi": "ca",
  "idiomaPont": null,
  "marca": "Parlem",
@@ -8,7 +8,7 @@
  "localeVeu": "ca-ES",
  "ritmeVeu": 0.87,
  "toVeu": 1.05,
- "cache": "parlem-v1.15",
+ "cache": "parlem-v1.16",
  "prefixClaus": "cat_",
  "testeoLliure": true,
  "progressio": {

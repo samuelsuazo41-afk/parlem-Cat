@@ -1,4 +1,4 @@
-// js/06-motor-plan.js - Parlem 1.15 · mòdul 6/10 (ordre de càrrega a index.html)
+// js/06-motor-plan.js - Parlem 1.16 · mòdul 6/10 (ordre de càrrega a index.html)
 // v52: distribución de 25 frases por nivel.
 function _formaSlotPerPersona(item,persona){if(item.forma_f&&persona==='ella')return item.forma_f;if(item.forma_m_plural&&['nosaltres','vosaltres','ells'].includes(persona))return item.forma_m_plural;if(item.forma_m)return item.forma_m;return item.forma||item.nom;}
 function _formaSlotSeguraV521(forma){const f=(forma||'').toLowerCase();if(/(^| )(el|la) [aeiouàèéíòóú]/.test(f)&&!/(^| )la una$/.test(f))return false;if(/(^| )(els|les) [aeiouàèéíòóú]/.test(f))return false;return true;}

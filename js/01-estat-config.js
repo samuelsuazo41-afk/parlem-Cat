@@ -1,11 +1,11 @@
-// js/01-estat-config.js - Parlem 1.15 · mòdul 1/10 (ordre de càrrega a index.html)
-// main.js - Parlem 1.15 · Aprèn català amb emojis (PWA sense backend)
-// Versió única: PARLEM_VERSION='1.15' = index main.js?v=1.15 = cache parlem-v1.15.
+// js/01-estat-config.js - Parlem 1.16 · mòdul 1/10 (ordre de càrrega a index.html)
+// main.js - Parlem 1.16 · Aprèn català amb emojis (PWA sense backend)
+// Versió única: PARLEM_VERSION='1.16' = index main.js?v=1.16 = cache parlem-v1.16.
 // Els sufixos V48/V49/V53 en noms interns són història del motor, no versions de l'app.
 // TESTEO_LIBRE=true a propòsit (prova interna de Samuel): no apagar fins que ell ho digui.
 // Veu: ca-ES del dispositiu, ritme 0,87, to 1,05. No canviar sense provar-ho d'oïda.
 //
-// MAPA DE MÒDULS v1.15 (js/01..10, carregats en ordre des d'index.html;
+// MAPA DE MÒDULS v1.16 (js/01..10, carregats en ordre des d'index.html;
 // main.js queda com a bootstrap. Mateix àmbit global: onclick inline intacte)
 //  1. Estat, energia, monedes i UI general (actualitzarUI, guardarEstat)
 //  2. Mapa de nivells i missions (renderMapa, renderMissio)
@@ -19,9 +19,9 @@
 //     Contextual, Guia, Preposicions, Producció guiada; desbloqueig 3/3)
 //  8. Tips, intro, navegació i accessibilitat (millorarAccessibilitat)
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-const PARLEM_VERSION='1.15';const COST_LECTURA=30,COST_MINIJOC=5;let TESTEO_LIBRE=true;
+const PARLEM_VERSION='1.16';const COST_LECTURA=30,COST_MINIJOC=5;let TESTEO_LIBRE=true;
 // Configuració per idioma (font: data/idioma.json; valors per defecte = Parlem ca)
-let CONFIG_IDIOMA={codi:'ca',localeVeu:'ca-ES',ritmeVeu:0.87,toVeu:1.05,prefixClaus:'cat_',testeoLliure:true,marca:'Parlem',subtitol:'Aprèn català amb emojis',cache:'parlem-v1.15'};
+let CONFIG_IDIOMA={codi:'ca',localeVeu:'ca-ES',ritmeVeu:0.87,toVeu:1.05,prefixClaus:'cat_',testeoLliure:true,marca:'Parlem',subtitol:'Aprèn català amb emojis',cache:'parlem-v1.16'};
 function aplicarConfigIdioma(c){if(!c||typeof c!=='object')return;CONFIG_IDIOMA={...CONFIG_IDIOMA,...c};if(typeof c.testeoLliure==='boolean')TESTEO_LIBRE=c.testeoLliure;try{document.documentElement.lang=c.codi||'ca';}catch(e){}}
 
 // Textos d'interfície fora del codi: font data/textos_ui.json.

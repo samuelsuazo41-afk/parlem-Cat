@@ -1,4 +1,4 @@
-// js/08-accessibilitat.js - Parlem 1.15 · mòdul 8/10 (ordre de càrrega a index.html)
+// js/08-accessibilitat.js - Parlem 1.16 · mòdul 8/10 (ordre de càrrega a index.html)
 // ACCESSIBILITAT: cobreix l'HTML generat dinàmicament (targetes, missions,
 // emojis, cercador) sense canviar el disseny: rol, focus i teclat.
 function millorarAccessibilitat(root){

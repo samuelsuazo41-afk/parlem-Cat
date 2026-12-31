@@ -1,4 +1,4 @@
-// Parlem 1.15 - auditoria executable sense dependències: node tests/parlem-audit.test.js
+// Parlem 1.16 - auditoria executable sense dependències: node tests/parlem-audit.test.js
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -50,12 +50,12 @@ check('vocabulari de lectures preservat (2.321 elements)', () => {
 
 // 2. Versionat coherent i testeo encès a propòsit
 const index = read('index.html'), sw = read('sw.js');
-check('versionat coherent 1.15 a index/mòduls/sw/manifest', () => {
-  assert.ok(index.includes('main.js?v=1.15'));
-  for (const m of MODULS) assert.ok(index.includes('js/'+m+'.js?v=1.15'), m);
-  assert.ok(main.includes("PARLEM_VERSION='1.15'"));
-  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.15'"));
-  assert.strictEqual(manifest.version, '1.15');
+check('versionat coherent 1.16 a index/mòduls/sw/manifest', () => {
+  assert.ok(index.includes('main.js?v=1.16'));
+  for (const m of MODULS) assert.ok(index.includes('js/'+m+'.js?v=1.16'), m);
+  assert.ok(main.includes("PARLEM_VERSION='1.16'"));
+  assert.ok(sw.includes("CACHE_NAME = 'parlem-v1.16'"));
+  assert.strictEqual(manifest.version, '1.16');
   for (const vell of ['main.js?v=36', 'parlem-v1.9', 'v1.3.1']) {
     assert.ok(!index.includes(vell) && !main.includes(vell) && !sw.includes(vell), vell);
   }
@@ -78,7 +78,7 @@ global.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { sto
 global.addEventListener = () => {};
 global.speechSynthesis = { getVoices: () => [], cancel: () => {}, speak: () => {} };
 global.SpeechSynthesisUtterance = function () {};
-let src = main + `\n;globalThis.__api={plan:_planFraseNivell,planRepas:_planAmbRepas,registrarFallada:_registrarFalladaRepas,marcarFet:_marcarRepasFet,cua:_repasCua,deguts:_repasDegutsUnics,compararParla,corregirProduccio,registrarMetrica,resumMetriques,metriquesCSV,registrarVeuNeuronalParlem,encerts:encertsNecessarisPerNivell,set:(t,m,b,c,d)=>{if(d)_setDiccionariEmoji(d);TEMES_JOC=t.nivells;TEMES_PER_NIVELL={};t.nivells.forEach(x=>TEMES_PER_NIVELL[x.nivell]=x);FRASES_MINIJOC=m.frases;MARCS_COMPATIBLES=m.marcs_compatibles;BIBLIOTECA_PLA=b;CATEGORIES_TOTS=c;}};`;
+let src = main + `\n;globalThis.__api={plan:_planFraseNivell,planRepas:_planAmbRepas,registrarFallada:_registrarFalladaRepas,marcarFet:_marcarRepasFet,cua:_repasCua,deguts:_repasDegutsUnics,compararParla,triarAlternativaParla,corregirProduccio,registrarMetrica,resumMetriques,metriquesCSV,registrarVeuNeuronalParlem,encerts:encertsNecessarisPerNivell,set:(t,m,b,c,d)=>{if(d)_setDiccionariEmoji(d);TEMES_JOC=t.nivells;TEMES_PER_NIVELL={};t.nivells.forEach(x=>TEMES_PER_NIVELL[x.nivell]=x);FRASES_MINIJOC=m.frases;MARCS_COMPATIBLES=m.marcs_compatibles;BIBLIOTECA_PLA=b;CATEGORIES_TOTS=c;}};`;
 eval(src);
 __api.set(temes, minijoc, json('data/biblioteca_emoji.json'), json('data/categories_emoji.json'), diccionari);
 
@@ -104,7 +104,7 @@ check('2.500 frases: 25 úniques per nivell, 0 trencades, sostre 7 emojis', () =
   assert.ok(diana <= 10, `emoji diana de farciment massa freqüent: ${diana}`);
 });
 
-check('gramàtica generada per bloc (v1.15)', () => {
+check('gramàtica generada per bloc (v1.16)', () => {
   const W = w => new RegExp("(?<![a-zà-ÿ'])" + w + "(?![a-zà-ÿ'])", 'i');
   const marques = {
     negacio: W('no'), pero: W('però'), si: W('si'), quan: W('quan'),
@@ -139,7 +139,7 @@ check('configuració per idioma coherent (plantilla v2)', () => {
   assert.strictEqual(idioma.localeVeu, 'ca-ES');
   assert.strictEqual(idioma.ritmeVeu, 0.87);
   assert.strictEqual(idioma.testeoLliure, true);
-  assert.strictEqual(idioma.cache, 'parlem-v1.15');
+  assert.strictEqual(idioma.cache, 'parlem-v1.16');
   assert.strictEqual(idioma.progressio.peaje.total, 3600);
   assert.deepStrictEqual(idioma.progressio.repasFalladesIntervals, [1,3,7]);
   assert.ok(main.includes('aplicarConfigIdioma') && main.includes("data/idioma.json"));
@@ -159,7 +159,7 @@ check('esquema de dades v2 validable', () => {
   const bib = json('data/biblioteca_emoji.json');
   assert.ok(bib.every(e => 'glosa_pont' in e && 'genere' in e));
 });
-check('varietat v1.15: sense ranura fixa ni motiu positiu en negació', () => {
+check('varietat v1.16: sense ranura fixa ni motiu positiu en negació', () => {
   const textos = TEXTOS_V111.map(x => x.text);
   const comptaText = s => textos.filter(t => t.includes(s)).length;
   assert.ok(comptaText('però amb un somriure') <= 15, 'somriure ' + comptaText('però amb un somriure'));
@@ -173,8 +173,8 @@ check('varietat v1.15: sense ranura fixa ni motiu positiu en negació', () => {
 });
 check('font única: package.json i versions alineades', () => {
   const pkg = json('package.json');
-  assert.strictEqual(pkg.version, '1.15.0');
-  assert.strictEqual(idioma.versio, '1.15');
+  assert.strictEqual(pkg.version, '1.16.0');
+  assert.strictEqual(idioma.versio, '1.16');
 });
 
 check('món 22 Emocions i relacions: rotació 8 de 22 i supervivència intacta', () => {
@@ -249,6 +249,39 @@ check('compararParla: exacta, accent, canviada i ordre', () => {
   assert.ok(main.includes('webkitSpeechRecognition') && main.includes("rec.lang=CONFIG_IDIOMA.localeVeu"));
   assert.ok(textos.parla_no_disponible.includes('sense bloqueig'));
 });
+check('reconeixement v1.16: alternatives i tolerància fonètica', () => {
+  // Cas real de Samuel: abans 50/100 amb al->el com a error sencer.
+  const real = __api.compararParla('Al parc fas exercici.', 'el parc fas és el sexy', 1);
+  assert.strictEqual(real.puntuacio, 77, 'cas real ' + real.puntuacio);
+  assert.strictEqual(real.paraules[0].estat, 'assembla', 'al/el parcial');
+  assert.strictEqual(real.paraules[3].estat, 'assembla', 'exercici semblant');
+  assert.strictEqual(real.paraules[3].dit, 'és el sexy');
+  assert.ok(!real.paraules.some(p => p.estat === 'extra'), 'sense extres falsos');
+  // L'alternativa correcta guanya encara que el navegador la posi segona.
+  const tria = __api.triarAlternativaParla('Al parc fas exercici', [
+    { transcript: 'el parc fas és el sexy', confidence: 0.9 },
+    { transcript: 'al parc fas exercici', confidence: 0.4 }], 1);
+  assert.strictEqual(tria.transcripcio, 'al parc fas exercici');
+  assert.strictEqual(tria.resultat.puntuacio, 100);
+  assert.strictEqual(tria.alternatives, 2);
+  assert.ok(main.includes('rec.maxAlternatives=5'), 'maxAlternatives=5');
+  // Parelles i fonètica catalana: parcial, no error sencer.
+  for (const [obj, dit] of [
+    ['Vaig amb la família', 'vaig en la familia'],
+    ['La biblioteca és gran', 'la vivlioteca es gran'],
+    ['La platja és a prop', 'la playa es a prop'],
+    ['La força del vent', 'la forsa del vent'],
+    ['Hola, germana', 'ola jermana']]) {
+    const r = __api.compararParla(obj, dit, 50);
+    assert.ok(r.paraules.some(p => p.estat === 'assembla'), obj + ' / ' + dit);
+    assert.ok(r.puntuacio >= 70, obj + ' -> ' + r.puntuacio);
+  }
+  // Una paraula totalment diferent segueix sent error.
+  const diferent = __api.compararParla('Exercici', 'cotxe', 1);
+  assert.strictEqual(diferent.puntuacio, 0);
+  assert.strictEqual(diferent.paraules[0].estat, 'canviada');
+  assert.ok(textos.parla_assembla.includes("S'hi assembla"));
+});
 
 check('mètriques locals: registre, resum i CSV sense servidor', () => {
   store['cat_metriques_v1'] = undefined; delete store['cat_metriques_v1'];
@@ -293,7 +326,7 @@ check('veu neuronal enchufable amb caiguda a dispositiu', () => {
   assert.throws(() => __api.registrarVeuNeuronalParlem({}));
   assert.ok(__api.registrarVeuNeuronalParlem({ sintetitzar: async () => null }));
 });
-check('accessibilitat v1.15: tàctil, contrast i estats', () => {
+check('accessibilitat v1.16: tàctil, contrast i estats', () => {
   assert.ok(index.includes('min-height:44px') && index.includes('min-height:48px'));
   assert.ok(!index.includes('color:#666'), 'contrast baix residual');
   assert.ok(main.includes("aria-pressed") && main.includes('aria-valuenow'));
