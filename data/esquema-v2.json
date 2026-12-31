@@ -1,0 +1,21 @@
+{
+ "esquema": "parlem-dades-v2",
+ "versio": "1.12",
+ "campsOpcionals": {
+  "glosa_pont": "glosa en idioma pont (buida si no n'hi ha)",
+  "lema": "forma de diccionari",
+  "genere": "m|f|mf|null",
+  "plural": "plural o null",
+  "clitics": "llista de pronoms clítics",
+  "posicio_clitics": "abans|despres|enclitic|null",
+  "disparador": "disparador de subjuntiu/estructura o null",
+  "contrast_pont": "error de transferència que preveu o null",
+  "nota_fonetica": "nota de pronunciació o null"
+ },
+ "regles": [
+  "cap camp v2 trenca camps v1",
+  "glosa_pont buida = sense andamiaje",
+  "la gramàtica declarada a temes ha de generar-se al mini-joc (test)",
+  "vocabulari nou per nivell mesurat en simulació"
+ ]
+}

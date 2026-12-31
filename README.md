@@ -18,7 +18,13 @@ no és un examen oficial, no certifica i no corregeix conversa lliure.
 - `manifest.json` i icones PNG a l'arrel.
 - `data/` — contingut en JSON reutilitzable, separat del codi:
   `temes.json`, `minijoc_frases.json`, `banco_lectura.json`, `tips.json`,
-  `categories_emoji.json`, `biblioteca_emoji.json`, `botiga_emoji.json`.
+  `categories_emoji.json`, `biblioteca_emoji.json`, `botiga_emoji.json`,
+  `idioma.json` (configuració per idioma: codi, veu/ritme, marca, cache,
+  prefix de claus, progressió/peaje i testeo com a configuració d'entrega),
+  `diccionari_emoji.json` (paraula→emoji com a dades, amb marques
+  gramaticals no/però/si/quan/ahir/abans) i `esquema-v2.json` (contracte de
+  dades v2: glosa_pont, lema/gènere/plural, clítics i posició, disparador,
+  contrast_pont, nota_fonetica).
   El motor de frases es pot reutilitzar per a altres idiomes canviant els JSON.
 - `tests/parlem-audit.test.js` — auditoria executable amb Node, sense dependències.
 - `LICENSE` — tots els drets reservats. Veure la secció Llicència.
@@ -49,11 +55,12 @@ i peaje d'avanç suau (25→47 encerts).
 
 ## Versionat i cache
 
-Versió única de l'app: **1.11**. Ha de coincidir en tres llocs:
+Versió única de l'app: **1.12** (font: `data/idioma.json`). Ha de coincidir en:
 
-1. `index.html`: `main.js?v=1.11`
-2. `main.js`: `PARLEM_VERSION='1.11'`
-3. `sw.js`: `CACHE_NAME='parlem-v1.11'` (i `version` al `manifest.json`)
+1. `index.html`: `main.js?v=1.12`
+2. `main.js`: `PARLEM_VERSION='1.12'`
+3. `sw.js`: `CACHE_NAME='parlem-v1.12'` (i `version` al `manifest.json`,
+   `package.json` 1.12.0 i `versio` a `data/idioma.json`; els tests fallen si divergeixen)
 
 En cada entrega puja la versió als tres llocs alhora i recarrega dues vegades
 a la PWA instal·lada per veure l'últim. Els sufixos V48/V49/V53 en noms interns
@@ -76,3 +83,40 @@ veu catalana. No és veu neuronal i no hi ha reconeixement de veu.
 Copyright del propietari, tots els drets reservats (veure `LICENSE`).
 Que el codi sigui visible no dona permís per copiar-lo, vendre'l ni fer-ne
 versions. Per a llicència o compra, contacta amb el propietari.
+
+## Plantilla per a altres idiomes (v1.12)
+
+- Configuració per idioma a `data/idioma.json`; `main.js` la llegeix en
+  arrencar amb valors per defecte equivalents si falla la càrrega (offline).
+- Esquema de dades v2 a `data/esquema-v2.json`, validat als tests. Els camps
+  v2 són opcionals i no trenquen els v1; la mostra migrada viu a
+  `objectes_v2_mostra` de cada marc i `glosa_pont` a biblioteca/plantilles.
+- Diccionari emoji com a dades (`data/diccionari_emoji.json`). Els marcos
+  verbo-objecte ja eren dades (`marcs_compatibles`). Queda en codi la
+  morfologia catalana (conjugacions, fonètica de veu): és específica de
+  l'idioma i cada app nova l'ha de substituir, no traduir.
+- Repàs de fallades +1/+3/+7 nivells (`cat_repas_fallades`), visible a
+  Missions quan hi ha deguts.
+- Font única: els JSON vius són els de `data/`; les còpies planes de l'arrel
+  són només per copiar/reemplaçar i han de ser idèntiques (check als tests
+  de lliurament, no a la repo).
+
+## Checklist accessibilitat i privadesa de plantilla
+
+- [ ] Zoom lliure (sense `user-scalable=no`), focus visible, `aria-label`
+      en navegació i controls, rols en elements clicables generats,
+      `prefers-reduced-motion` respectat.
+- [ ] Prova amb lector de pantalla real abans de vendre a institucions
+      (pendent: no feta encara).
+- [ ] Sense compte, backend ni analítica; progrés només al dispositiu.
+- [ ] Política de privadesa breu visible a Producte i aquí sota.
+- [ ] Escapar sempre el nom del jugador i qualsevol text d'usuari a
+      `innerHTML`.
+
+## Privadesa
+
+Sense registre, sense anuncis, sense backend i sense analítica. El progrés,
+el nom opcional, les compres de packs i les fallades es guarden només en
+aquest dispositiu (`localStorage`, prefix `cat_`). Esborrar les dades del
+navegador esborra el progrés. La veu és la del dispositiu; no s'envia àudio
+a cap servidor.

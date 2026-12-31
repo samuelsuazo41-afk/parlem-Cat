@@ -1,0 +1,85 @@
+{
+ "esquema": "parlem-idioma-v2",
+ "versio": "1.12",
+ "codi": "ca",
+ "idiomaPont": null,
+ "marca": "Parlem",
+ "subtitol": "Aprèn català amb emojis",
+ "localeVeu": "ca-ES",
+ "ritmeVeu": 0.87,
+ "toVeu": 1.05,
+ "cache": "parlem-v1.12",
+ "prefixClaus": "cat_",
+ "testeoLliure": true,
+ "progressio": {
+  "nivells": 100,
+  "blocs": {
+   "a1": [
+    1,
+    33
+   ],
+   "a2": [
+    34,
+    66
+   ],
+   "b1": [
+    67,
+    100
+   ]
+  },
+  "frasesPerNivell": 25,
+  "formula": {
+   "marc": 8,
+   "buits": 8,
+   "contrast": 5,
+   "repas": 4
+  },
+  "sostreEmojis": 7,
+  "peaje": {
+   "inici": 25,
+   "final": 47,
+   "total": 3600
+  },
+  "repasFalladesIntervals": [
+   1,
+   3,
+   7
+  ]
+ },
+ "mons": [
+  "empresa",
+  "viatge",
+  "esport",
+  "diners",
+  "tecnologia_ia",
+  "ciencia",
+  "cultura",
+  "societat",
+  "benestar",
+  "ciutat",
+  "educacio",
+  "etica_ia",
+  "salut",
+  "gastronomia",
+  "musica",
+  "cinema",
+  "mar",
+  "muntanya",
+  "animals",
+  "planeta",
+  "direccions_hores"
+ ],
+ "supervivencia": {
+  "mon": "direccions_hores",
+  "a1": "3-33",
+  "repasA2": [
+   36,
+   42,
+   48,
+   54,
+   60,
+   66
+  ]
+ },
+ "nota": "Font de configuració per idioma de la plantilla. main.js la llegeix en arrencar (data/idioma.json) amb valors per defecte equivalents si falla la càrrega. TESTEO_LIBRE=true a propòsit fins que el propietari digui tancar-lo."
+}
